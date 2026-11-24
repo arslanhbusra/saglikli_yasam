@@ -1,0 +1,51 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>
+        {% block title %}bebu{% endblock %}
+    </title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/variables.css') }}">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <header class="header">
+        <nav class="navbar">
+
+            <a href="/" class="logo">
+                bebu<span>.</span>
+            </a>
+
+            <div class="nav-links">
+                <a href="/">ana sayfa</a>
+                <a href="/#tarifler">tarifler</a>
+                <a href="/#beslenme">beslenme</a>
+                <a href="/#spor">spor</a>
+                <a href="/#menu">günün menüsü</a>
+                <a href="/#blog">blog</a>
+            </div>
+
+        </nav>
+    </header>
+
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="footer">
+        <p>© 2026 Sağlıklı Yaşam</p>
+        <p>Veritabanı Yönetim Sistemleri Projesi</p>
+    </footer>
+
+</body>
+</html>

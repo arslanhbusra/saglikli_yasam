@@ -1,0 +1,202 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--background);
+    color: var(--text-primary);
+    font-family: var(--font-body);
+    line-height: 1.6;
+}
+
+h1, h2, h3 {
+    font-family: var(--font-heading);
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+/* NAVİGASYON */
+
+.header {
+    background-color: var(--crisp-linen);
+}
+
+.navbar {
+    max-width: var(--container-width);
+    margin: auto;
+    padding: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 24px;
+}
+
+.logo {
+    font-family: var(--font-heading);
+    font-size: 28px;
+    font-weight: bold;
+}
+
+.logo span {
+    color: var(--fern);
+}
+
+.nav-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+}
+
+.nav-links a:hover {
+    text-decoration: underline;
+}
+
+/* HERO ALANI */
+
+.hero {
+    background-color: var(--crisp-linen);
+    text-align: center;
+    padding: 100px 24px;
+}
+
+.hero-label {
+    font-size: 13px;
+    letter-spacing: 3px;
+    color: var(--text-secondary);
+}
+
+.hero h1 {
+    font-size: clamp(36px, 6vw, 72px);
+    font-weight: normal;
+    line-height: 1.15;
+    max-width: 850px;
+    margin: 24px auto;
+}
+
+.hero p {
+    max-width: 600px;
+    margin: 0 auto 32px;
+    font-size: 18px;
+    color: var(--text-secondary);
+}
+
+.primary-button {
+    display: inline-block;
+    background-color: var(--limoncello);
+    padding: 14px 32px;
+    border-radius: var(--radius-xl);
+    font-weight: bold;
+    transition: var(--transition);
+}
+
+.primary-button:hover {
+    background-color: var(--lemonade);
+}
+
+/* MODÜLLER */
+
+.modules {
+    max-width: var(--container-width);
+    margin: auto;
+    padding: 70px 24px;
+}
+
+.modules h2 {
+    text-align: center;
+    font-size: 36px;
+    font-weight: normal;
+    margin-bottom: 40px;
+}
+
+.module-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+.module-card {
+    padding: 32px;
+    border-radius: var(--radius-lg);
+    transition: var(--transition);
+}
+
+.module-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-md);
+}
+
+.module-icon {
+    font-size: 36px;
+}
+
+.module-card h3 {
+    font-size: 25px;
+    margin: 16px 0 8px;
+}
+
+.recipes {
+    background-color: var(--lemonade);
+}
+
+.nutrition {
+    background-color: var(--pistachio);
+}
+
+.sports {
+    background-color: var(--swimming-pool);
+}
+
+.menu {
+    background-color: var(--eucalyptus);
+}
+
+.blog {
+    background-color: var(--crisp-linen);
+}
+
+/* FOOTER */
+
+.footer {
+    background-color: var(--fern);
+    color: #172E1D;
+    padding: 30px;
+    text-align: center;
+}
+
+/* MOBİL UYUMLULUK */
+
+@media (max-width: 900px) {
+    .module-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .navbar {
+        justify-content: center;
+    }
+
+    .nav-links {
+        justify-content: center;
+        gap: 12px;
+    }
+
+    .module-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero {
+        padding: 65px 20px;
+    }
+}

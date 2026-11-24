@@ -1,0 +1,69 @@
+
+{% extends "base.html" %}
+
+{% block title %}
+Ana Sayfa | Sağlıklı Yaşam
+{% endblock %}
+
+{% block content %}
+
+<section class="hero">
+
+    <span class="hero-label">
+        DOĞAL · DENGELİ · SAĞLIKLI
+    </span>
+
+    <h1>İyi yaşam, küçük adımlarla başlar.</h1>
+
+    <p>
+        Lezzetli tarifler, dengeli beslenme,
+        keyifli hareket ve sağlıklı yaşam alışkanlıkları.
+    </p>
+
+    <a href="#kesfet" class="primary-button">
+        Keşfet →
+    </a>
+
+</section>
+
+<section class="modules" id="kesfet">
+
+    <h2>Sağlıklı yaşamı keşfet</h2>
+
+    <div class="module-grid">
+
+        <article class="module-card recipes" id="tarifler">
+            <span class="module-icon">🥗</span>
+            <h3>Sağlıklı Tarifler</h3>
+            <p>Yeni tarifler ve farklı mutfaklar keşfet.</p>
+        </article>
+
+        <article class="module-card nutrition" id="beslenme">
+            <span class="module-icon">🍎</span>
+            <h3>Beslenme</h3>
+            <p>Dengeli ve çeşitli beslenmeyi keşfet.</p>
+        </article>
+
+        <article class="module-card sports" id="spor">
+            <span class="module-icon">🌿</span>
+            <h3>Spor ve Egzersiz</h3>
+            <p>Hareket etmenin keyfini çıkar.</p>
+        </article>
+
+        <article class="module-card menu" id="menu">
+            <span class="module-icon">🍽️</span>
+            <h3>Günün Menüsü</h3>
+            <p>Günlük öğün önerilerine göz at.</p>
+        </article>
+
+        <article class="module-card blog" id="blog">
+            <span class="module-icon">📖</span>
+            <h3>Yaşam Blogu</h3>
+            <p>Sağlıklı yaşama dair bilgiler keşfet.</p>
+        </article>
+
+    </div>
+
+</section>
+
+{% endblock %}

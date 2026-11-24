@@ -1,0 +1,44 @@
+
+/* SAĞLIKLI YAŞAM PROJESİ
+   Global renk ve tasarım değişkenleri */
+
+:root {
+
+    /* Ana renkler */
+    --crisp-linen: #EDD5C0;
+    --swimming-pool: #B3D9E0;
+    --eucalyptus: #92ADA4;
+    --lemonade: #F2D6A1;
+    --limoncello: #F1A805;
+
+    /* Yeşil tonları */
+    --fern: #768E78;
+    --pistachio: #C6C09C;
+
+    /* Yardımcı renkler */
+    --background: #FFFCF7;
+    --white: #FFFFFF;
+    --text-primary: #303D35;
+    --text-secondary: #526358;
+    --border-color: #E5DED5;
+
+    /* Yazı tipleri */
+    --font-heading: Georgia, serif;
+    --font-body: Arial, sans-serif;
+
+    /* Köşe yuvarlaklıkları */
+    --radius-sm: 8px;
+    --radius-md: 16px;
+    --radius-lg: 24px;
+    --radius-xl: 32px;
+
+    /* Gölgeler */
+    --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.05);
+    --shadow-md: 0 4px 20px rgba(0, 0, 0, 0.08);
+
+    /* Animasyon */
+    --transition: 0.3s ease;
+
+    /* Sayfa genişliği */
+    --container-width: 1200px;
+}
