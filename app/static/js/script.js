@@ -1,1 +1,1 @@
-console.log("Sağlıklı Yaşam sitesi çalışıyor.");
+console.log("bebu. sitesi çalışıyor.");
