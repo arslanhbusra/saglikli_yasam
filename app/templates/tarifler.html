@@ -1,0 +1,149 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>tarifler | bebu.</title>
+
+    <link rel="stylesheet" href="../static/css/variables.css">
+    <link rel="stylesheet" href="../static/css/style.css">
+    <link rel="stylesheet" href="../static/css/tarifler.css">
+</head>
+
+<body>
+
+    <!-- NAVİGASYON MENÜSÜ -->
+
+    <header class="header">
+        <nav class="navbar">
+
+            <a href="index.html" class="logo">
+                bebu<span>.</span>
+            </a>
+
+            <div class="nav-links">
+                <a href="index.html">ana sayfa</a>
+                <a href="tarifler.html">tarifler</a>
+                <a href="beslenme.html">beslenme</a>
+                <a href="spor.html">spor</a>
+                <a href="menu.html">günün menüsü</a>
+                <a href="blog.html">blog</a>
+            </div>
+
+            <a href="giris.html" class="login-button">
+                giriş yap
+            </a>
+
+        </nav>
+    </header>
+
+    <main>
+
+        <!-- SAYFA BAŞLIĞI -->
+
+        <section class="page-heading">
+
+            <span class="hero-label">
+                keşfet · hazırla · keyfini çıkar
+            </span>
+
+            <h1>sağlıklı tarifler.</h1>
+
+            <p>farklı mutfaklardan lezzetli tarifler keşfet.</p>
+
+        </section>
+
+        <section class="recipe-container">
+
+            <!-- ARAMA VE FİLTRELEME -->
+
+            <div class="filters">
+
+                <input type="search"
+                       id="arama"
+                       placeholder="tarif ara..."
+                       aria-label="tarif ara">
+
+                <div class="filter-row">
+
+                    <div class="filter-group">
+
+                        <label for="kategori">kategori</label>
+
+                        <select id="kategori">
+                            <option value="tumu">tümü</option>
+                            <option value="kahvaltı">kahvaltı</option>
+                            <option value="çorba">çorba</option>
+                            <option value="salata">salata</option>
+                            <option value="ana yemek">ana yemek</option>
+                        </select>
+
+                    </div>
+
+                    <div class="filter-group">
+
+                        <label for="mutfak">mutfak</label>
+
+                        <select id="mutfak">
+                            <option value="tumu">tümü</option>
+                            <option value="türk">türk</option>
+                            <option value="akdeniz">akdeniz</option>
+                            <option value="italyan">italyan</option>
+                            <option value="dünya">dünya</option>
+                        </select>
+
+                    </div>
+
+                    <div class="filter-group">
+
+                        <label for="beslenme">beslenme türü</label>
+
+                        <select id="beslenme">
+                            <option value="tumu">tümü</option>
+                            <option value="vegan">vegan</option>
+                            <option value="vejetaryen">vejetaryen</option>
+                        </select>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- SONUÇ BİLGİSİ -->
+
+            <div class="result-bar">
+
+                <p id="sonuc-sayisi"></p>
+
+                <button id="temizle">
+                    filtreleri temizle
+                </button>
+
+            </div>
+
+            <!-- TARİF KARTLARI -->
+
+            <div class="recipe-grid" id="tarif-listesi">
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- ALT BİLGİ -->
+
+    <footer class="footer">
+        <p>© 2026 bebu</p>
+        <p>veritabanı yönetim sistemleri projesi</p>
+    </footer>
+
+    <script src="../static/js/script.js"></script>
+    <script src="../static/js/tarifler.js"></script>
+
+</body>
+
+</html>

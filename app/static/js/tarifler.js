@@ -1,0 +1,193 @@
+
+// ÖRNEK TARİF VERİLERİ
+
+const tarifler = [
+    {
+        tarif_id: 1,
+        ad: "mercimek çorbası",
+        kategori: "çorba",
+        mutfak: "türk",
+        beslenme: "vegan",
+        aciklama: "geleneksel ve lezzetli bir çorba.",
+        emoji: "🥣",
+        renk: "card-yellow"
+    },
+    {
+        tarif_id: 2,
+        ad: "akdeniz salatası",
+        kategori: "salata",
+        mutfak: "akdeniz",
+        beslenme: "vejetaryen",
+        aciklama: "taze sebzeler ve zeytinyağı.",
+        emoji: "🥗",
+        renk: "card-green"
+    },
+    {
+        tarif_id: 3,
+        ad: "meyveli yulaf",
+        kategori: "kahvaltı",
+        mutfak: "dünya",
+        beslenme: "vejetaryen",
+        aciklama: "meyveler, süt ve yulaf.",
+        emoji: "🍓",
+        renk: "card-beige"
+    },
+    {
+        tarif_id: 4,
+        ad: "sebzeli makarna",
+        kategori: "ana yemek",
+        mutfak: "italyan",
+        beslenme: "vejetaryen",
+        aciklama: "renkli sebzelerle hazırlanan makarna.",
+        emoji: "🍝",
+        renk: "card-blue"
+    },
+    {
+        tarif_id: 5,
+        ad: "nohut salatası",
+        kategori: "salata",
+        mutfak: "akdeniz",
+        beslenme: "vegan",
+        aciklama: "nohut ve taze yeşillikler.",
+        emoji: "🌿",
+        renk: "card-eucalyptus"
+    },
+    {
+        tarif_id: 6,
+        ad: "muzlu pankek",
+        kategori: "kahvaltı",
+        mutfak: "dünya",
+        beslenme: "vejetaryen",
+        aciklama: "muzlu, yumuşak pankekler.",
+        emoji: "🥞",
+        renk: "card-yellow"
+    }
+];
+
+
+// HTML ELEMANLARINI SEÇME
+
+const tarifListesi = document.getElementById("tarif-listesi");
+const arama = document.getElementById("arama");
+const kategori = document.getElementById("kategori");
+const mutfak = document.getElementById("mutfak");
+const beslenme = document.getElementById("beslenme");
+const sonucSayisi = document.getElementById("sonuc-sayisi");
+const temizle = document.getElementById("temizle");
+
+
+// TARİFLERİ EKRANDA GÖSTERME
+
+function tarifleriGoster(liste) {
+
+    tarifListesi.innerHTML = "";
+
+    for (let i = 0; i < liste.length; i++) {
+
+        let tarif = liste[i];
+
+        tarifListesi.innerHTML += `
+            <div class="recipe-card ${tarif.renk}">
+
+                <span class="recipe-icon">
+                    ${tarif.emoji}
+                </span>
+
+                <p class="recipe-info">
+                    ${tarif.kategori} · ${tarif.mutfak}
+                </p>
+
+                <h3>${tarif.ad}</h3>
+
+                <p>${tarif.aciklama}</p>
+
+                <span class="recipe-type">
+                    ${tarif.beslenme}
+                </span>
+
+            </div>
+        `;
+    }
+
+    sonucSayisi.textContent = liste.length + " tarif bulundu";
+
+    if (liste.length === 0) {
+        tarifListesi.textContent =
+            "aradığın kriterlere uygun tarif bulunamadı.";
+    }
+}
+
+
+// ARAMA VE FİLTRELEME
+
+function tarifleriFiltrele() {
+
+    let arananKelime = arama.value.toLocaleLowerCase("tr");
+
+    let secilenKategori = kategori.value;
+    let secilenMutfak = mutfak.value;
+    let secilenBeslenme = beslenme.value;
+
+    let filtrelenenTarifler = [];
+
+    for (let i = 0; i < tarifler.length; i++) {
+
+        let tarif = tarifler[i];
+
+        let aramaUygun =
+            tarif.ad.toLocaleLowerCase("tr").includes(arananKelime);
+
+        let kategoriUygun =
+            secilenKategori === "tumu" ||
+            tarif.kategori === secilenKategori;
+
+        let mutfakUygun =
+            secilenMutfak === "tumu" ||
+            tarif.mutfak === secilenMutfak;
+
+        let beslenmeUygun =
+            secilenBeslenme === "tumu" ||
+            tarif.beslenme === secilenBeslenme ||
+            (secilenBeslenme === "vejetaryen" &&
+             tarif.beslenme === "vegan");
+
+        if (aramaUygun && kategoriUygun &&
+            mutfakUygun && beslenmeUygun) {
+
+            filtrelenenTarifler.push(tarif);
+        }
+    }
+
+    tarifleriGoster(filtrelenenTarifler);
+}
+
+
+// FİLTRELERİ TEMİZLEME
+
+function filtreleriTemizle() {
+
+    arama.value = "";
+    kategori.value = "tumu";
+    mutfak.value = "tumu";
+    beslenme.value = "tumu";
+
+    tarifleriGoster(tarifler);
+}
+
+
+// OLAY DİNLEYİCİLERİ
+
+arama.addEventListener("input", tarifleriFiltrele);
+
+kategori.addEventListener("change", tarifleriFiltrele);
+
+mutfak.addEventListener("change", tarifleriFiltrele);
+
+beslenme.addEventListener("change", tarifleriFiltrele);
+
+temizle.addEventListener("click", filtreleriTemizle);
+
+
+// SAYFA İLK AÇILDIĞINDA TÜM TARİFLERİ GÖSTER
+
+tarifleriGoster(tarifler);
