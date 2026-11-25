@@ -200,3 +200,9 @@ a {
         padding: 65px 20px;
     }
 }
+.module-card {
+    display: block;
+    text-decoration: none;
+    color: var(--text-primary);
+    cursor: pointer;
+}

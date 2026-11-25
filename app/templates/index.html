@@ -1,69 +1,115 @@
 
-{% extends "base.html" %}
+<!DOCTYPE html>
+<html lang="tr">
 
-{% block title %}
-Ana Sayfa | Sağlıklı Yaşam
-{% endblock %}
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-{% block content %}
+    <title>ana sayfa | sağlıklı yaşam</title>
 
-<section class="hero">
+    <link rel="stylesheet" href="../static/css/variables.css">
+    <link rel="stylesheet" href="../static/css/style.css">
+</head>
 
-    <span class="hero-label">
-        DOĞAL · DENGELİ · SAĞLIKLI
-    </span>
+<body>
 
-    <h1>İyi yaşam, küçük adımlarla başlar.</h1>
+    <!-- NAVİGASYON MENÜSÜ -->
 
-    <p>
-        Lezzetli tarifler, dengeli beslenme,
-        keyifli hareket ve sağlıklı yaşam alışkanlıkları.
-    </p>
+    <header class="header">
+        <nav class="navbar">
 
-    <a href="#kesfet" class="primary-button">
-        Keşfet →
-    </a>
+            <a href="index.html" class="logo">
+                bebu<span>.</span>
+            </a>
 
-</section>
+            <div class="nav-links">
+                <a href="index.html">ana sayfa</a>
+                <a href="tarifler.html">tarifler</a>
+                <a href="beslenme.html">beslenme</a>
+                <a href="spor.html">spor</a>
+                <a href="menu.html">günün menüsü</a>
+                <a href="blog.html">blog</a>
+            </div>
 
-<section class="modules" id="kesfet">
+        </nav>
+    </header>
 
-    <h2>Sağlıklı yaşamı keşfet</h2>
+    <main>
 
-    <div class="module-grid">
+        <!-- KARŞILAMA ALANI -->
 
-        <article class="module-card recipes" id="tarifler">
-            <span class="module-icon">🥗</span>
-            <h3>Sağlıklı Tarifler</h3>
-            <p>Yeni tarifler ve farklı mutfaklar keşfet.</p>
-        </article>
+        <section class="hero">
 
-        <article class="module-card nutrition" id="beslenme">
-            <span class="module-icon">🍎</span>
-            <h3>Beslenme</h3>
-            <p>Dengeli ve çeşitli beslenmeyi keşfet.</p>
-        </article>
+            <span class="hero-label">
+                doğal · dengeli · sağlıklı
+            </span>
 
-        <article class="module-card sports" id="spor">
-            <span class="module-icon">🌿</span>
-            <h3>Spor ve Egzersiz</h3>
-            <p>Hareket etmenin keyfini çıkar.</p>
-        </article>
+            <h1>iyi yaşam, küçük adımlarla başlar.</h1>
 
-        <article class="module-card menu" id="menu">
-            <span class="module-icon">🍽️</span>
-            <h3>Günün Menüsü</h3>
-            <p>Günlük öğün önerilerine göz at.</p>
-        </article>
+            <p>
+                lezzetli tarifler, dengeli beslenme,
+                keyifli hareket ve sağlıklı yaşam alışkanlıkları.
+            </p>
 
-        <article class="module-card blog" id="blog">
-            <span class="module-icon">📖</span>
-            <h3>Yaşam Blogu</h3>
-            <p>Sağlıklı yaşama dair bilgiler keşfet.</p>
-        </article>
+            <a href="#kesfet" class="primary-button">
+                keşfet →
+            </a>
 
-    </div>
+        </section>
 
-</section>
+        <!-- PROJE MODÜLLERİ -->
 
-{% endblock %}
+        <section class="modules" id="kesfet">
+
+            <h2>sağlıklı yaşamı keşfet</h2>
+
+            <div class="module-grid">
+
+                <a href="tarifler.html" class="module-card recipes">
+                    <span class="module-icon">🥗</span>
+                    <h3>sağlıklı tarifler</h3>
+                    <p>yeni tarifler ve farklı mutfaklar keşfet.</p>
+                </a>
+
+                <a href="beslenme.html" class="module-card nutrition">
+                    <span class="module-icon">🍎</span>
+                    <h3>beslenme</h3>
+                    <p>dengeli ve çeşitli beslenmeyi keşfet.</p>
+                </a>
+
+                <a href="spor.html" class="module-card sports">
+                    <span class="module-icon">🌿</span>
+                    <h3>spor ve egzersiz</h3>
+                    <p>hareket etmenin keyfini çıkar.</p>
+                </a>
+
+                <a href="menu.html" class="module-card menu">
+                    <span class="module-icon">🍽️</span>
+                    <h3>günün menüsü</h3>
+                    <p>günlük öğün önerilerine göz at.</p>
+                </a>
+
+                <a href="blog.html" class="module-card blog">
+                    <span class="module-icon">📖</span>
+                    <h3>yaşam blogu</h3>
+                    <p>sağlıklı yaşama dair bilgiler keşfet.</p>
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- ALT BİLGİ -->
+
+    <footer class="footer">
+        <p>© 2026 bebu</p>
+        <p>veritabanı yönetim sistemleri projesi</p>
+    </footer>
+
+    <script src="../static/js/script.js"></script>
+</body>
+
+</html>

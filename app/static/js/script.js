@@ -1,0 +1,1 @@
+console.log("Sağlıklı Yaşam sitesi çalışıyor.");
