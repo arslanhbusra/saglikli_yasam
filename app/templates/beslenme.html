@@ -1,0 +1,131 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>beslenme | bebu.</title>
+
+    <link rel="stylesheet" href="../static/css/variables.css">
+    <link rel="stylesheet" href="../static/css/style.css">
+    <link rel="stylesheet" href="../static/css/beslenme.css">
+</head>
+
+<body>
+
+    <!-- NAVİGASYON MENÜSÜ -->
+
+    <header class="header">
+        <nav class="navbar">
+
+            <a href="index.html" class="logo">
+                bebu<span>.</span>
+            </a>
+
+            <div class="nav-links">
+                <a href="index.html">ana sayfa</a>
+                <a href="tarifler.html">tarifler</a>
+                <a href="beslenme.html">beslenme</a>
+                <a href="spor.html">spor</a>
+                <a href="menu.html">günün menüsü</a>
+                <a href="blog.html">blog</a>
+            </div>
+
+            <a href="giris.html" class="login-button">
+                giriş yap
+            </a>
+
+        </nav>
+    </header>
+
+    <main>
+
+        <!-- SAYFA BAŞLIĞI -->
+
+        <section class="page-heading">
+
+            <span class="hero-label">
+                çeşitlilik · denge · keşif
+            </span>
+
+            <h1>beslenmeyi keşfet.</h1>
+
+            <p>
+                farklı beslenme biçimlerini ve besin kaynaklarını tanı.
+            </p>
+
+        </section>
+
+        <section class="nutrition-container">
+
+            <!-- SEKME BUTONLARI -->
+
+            <div class="nutrition-tabs">
+
+                <button class="tab-button active"
+                        id="beslenme-button">
+                    beslenme türleri
+                </button>
+
+                <button class="tab-button"
+                        id="protein-button">
+                    protein kaynakları
+                </button>
+
+            </div>
+
+            <!-- BESLENME TÜRLERİ -->
+
+            <section id="beslenme-alani">
+
+                <h2 class="section-title">
+                    beslenme türleri
+                </h2>
+
+                <p class="section-description">
+                    farklı beslenme biçimleri hakkında bilgi edin.
+                </p>
+
+                <div class="nutrition-grid"
+                     id="beslenme-listesi">
+                </div>
+
+            </section>
+
+            <!-- PROTEİN KAYNAKLARI -->
+
+            <section id="protein-alani" class="hidden">
+
+                <h2 class="section-title">
+                    protein kaynakları
+                </h2>
+
+                <p class="section-description">
+                    bitkisel ve hayvansal protein kaynaklarını keşfet.
+                </p>
+
+                <div class="nutrition-grid"
+                     id="protein-listesi">
+                </div>
+
+            </section>
+
+        </section>
+
+    </main>
+
+    <!-- ALT BİLGİ -->
+
+    <footer class="footer">
+        <p>© 2026 bebu</p>
+        <p>veritabanı yönetim sistemleri projesi</p>
+    </footer>
+
+    <script src="../static/js/script.js"></script>
+    <script src="../static/js/beslenme.js"></script>
+
+</body>
+
+</html>

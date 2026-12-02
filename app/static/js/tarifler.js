@@ -86,6 +86,13 @@ function tarifleriGoster(liste) {
 
         let tarif = liste[i];
 
+        let beslenmeEtiketleri = `<span class="recipe-type"> ${tarif.beslenme}</span>`;
+
+            if (tarif.beslenme === "vegan")
+            {
+            beslenmeEtiketleri += `<span class="recipe-type"> vejetaryen </span>`;
+            }
+
         tarifListesi.innerHTML += `
             <div class="recipe-card ${tarif.renk}">
 
@@ -101,9 +108,7 @@ function tarifleriGoster(liste) {
 
                 <p>${tarif.aciklama}</p>
 
-                <span class="recipe-type">
-                    ${tarif.beslenme}
-                </span>
+                ${beslenmeEtiketleri}
 
             </div>
         `;
@@ -114,6 +119,39 @@ function tarifleriGoster(liste) {
     if (liste.length === 0) {
         tarifListesi.textContent =
             "aradığın kriterlere uygun tarif bulunamadı.";
+    }
+}
+
+
+// KATEGORİYE GÖRE MUTFAKLARI GÜNCELLEME
+
+function mutfaklariGuncelle() {
+
+    let secilenKategori = kategori.value;
+    let mevcutMutfaklar = [];
+
+    for (let i = 0; i < tarifler.length; i++) {
+
+        let tarif = tarifler[i];
+
+        if (secilenKategori === "tumu" ||
+            tarif.kategori === secilenKategori) {
+
+            if (!mevcutMutfaklar.includes(tarif.mutfak)) {
+                mevcutMutfaklar.push(tarif.mutfak);
+            }
+        }
+    }
+
+    mutfak.innerHTML = '<option value="tumu">tümü</option>';
+
+    for (let i = 0; i < mevcutMutfaklar.length; i++) {
+
+        mutfak.innerHTML += `
+            <option value="${mevcutMutfaklar[i]}">
+                ${mevcutMutfaklar[i]}
+            </option>
+        `;
     }
 }
 
@@ -133,6 +171,13 @@ function tarifleriFiltrele() {
     for (let i = 0; i < tarifler.length; i++) {
 
         let tarif = tarifler[i];
+
+        let beslenmeEtiketleri = `<span class="recipe-type">${tarif.beslenme}</span>`;
+
+            if (tarif.beslenme === "vegan")
+            {
+                  beslenmeEtiketleri += `<span class="recipe-type"> vejetaryen </span>`;
+            }
 
         let aramaUygun =
             tarif.ad.toLocaleLowerCase("tr").includes(arananKelime);
@@ -168,8 +213,9 @@ function filtreleriTemizle() {
 
     arama.value = "";
     kategori.value = "tumu";
-    mutfak.value = "tumu";
     beslenme.value = "tumu";
+
+    mutfaklariGuncelle();
 
     tarifleriGoster(tarifler);
 }
@@ -179,7 +225,12 @@ function filtreleriTemizle() {
 
 arama.addEventListener("input", tarifleriFiltrele);
 
-kategori.addEventListener("change", tarifleriFiltrele);
+kategori.addEventListener("change", function() {
+
+    mutfaklariGuncelle();
+    tarifleriFiltrele();
+
+});
 
 mutfak.addEventListener("change", tarifleriFiltrele);
 
@@ -190,4 +241,5 @@ temizle.addEventListener("click", filtreleriTemizle);
 
 // SAYFA İLK AÇILDIĞINDA TÜM TARİFLERİ GÖSTER
 
+mutfaklariGuncelle();
 tarifleriGoster(tarifler);

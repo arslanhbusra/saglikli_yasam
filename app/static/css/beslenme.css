@@ -1,0 +1,193 @@
+
+/* SAYFA BAŞLIĞI */
+
+.page-heading {
+    background-color: var(--crisp-linen);
+    text-align: center;
+    padding: 65px 24px;
+}
+
+.page-heading h1 {
+    font-size: 52px;
+    font-weight: normal;
+    margin: 16px 0;
+}
+
+.page-heading p {
+    color: var(--text-secondary);
+    font-size: 18px;
+}
+
+
+/* BESLENME ALANI */
+
+.nutrition-container {
+    max-width: var(--container-width);
+    margin: auto;
+    padding: 50px 24px;
+    min-height: 500px;
+}
+
+
+/* SEKME BUTONLARI */
+
+.nutrition-tabs {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 50px;
+}
+
+.tab-button {
+    background-color: var(--background);
+    color: var(--text-primary);
+    border: 1px solid var(--fern);
+    padding: 14px 28px;
+    border-radius: var(--radius-xl);
+    font-family: var(--font-body);
+    font-size: 16px;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.tab-button:hover {
+    background-color: var(--eucalyptus);
+}
+
+.tab-button.active {
+    background-color: var(--fern);
+    font-weight: bold;
+}
+
+
+/* BÖLÜM BAŞLIKLARI */
+
+.section-title {
+    font-size: 36px;
+    font-weight: normal;
+    text-align: center;
+    margin-bottom: 12px;
+}
+
+.section-description {
+    text-align: center;
+    color: var(--text-secondary);
+    margin-bottom: 35px;
+}
+
+
+/* BESLENME KARTLARI */
+
+.nutrition-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+}
+
+.nutrition-card {
+    padding: 32px;
+    border-radius: var(--radius-lg);
+    transition: var(--transition);
+}
+
+.nutrition-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-md);
+}
+
+.nutrition-icon {
+    font-size: 36px;
+}
+
+.nutrition-card h3 {
+    font-size: 28px;
+    margin: 16px 0;
+}
+
+.nutrition-card p {
+    font-size: 16px;
+    margin-bottom: 20px;
+}
+
+
+/* ÖRNEK BESİNLER */
+
+.food-title {
+    display: block;
+    font-size: 14px;
+    font-weight: bold;
+    margin-top: 20px;
+    margin-bottom: 12px;
+}
+
+.food-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.food-tag {
+    display: inline-block;
+    background-color: var(--background);
+    color: var(--text-primary);
+    padding: 6px 14px;
+    border-radius: var(--radius-xl);
+    font-size: 13px;
+}
+
+
+/* KART RENKLERİ */
+
+.card-yellow {
+    background-color: var(--lemonade);
+}
+
+.card-green {
+    background-color: var(--pistachio);
+}
+
+.card-blue {
+    background-color: var(--swimming-pool);
+}
+
+.card-beige {
+    background-color: var(--crisp-linen);
+}
+
+.card-eucalyptus {
+    background-color: var(--eucalyptus);
+}
+
+
+/* GİZLİ ALAN */
+
+.hidden {
+    display: none;
+}
+
+
+/* MOBİL UYUMLULUK */
+
+@media (max-width: 600px) {
+
+    .nutrition-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .nutrition-tabs {
+        flex-direction: column;
+    }
+
+    .page-heading h1 {
+        font-size: 36px;
+    }
+
+    .section-title {
+        font-size: 28px;
+    }
+
+    .nutrition-card {
+        padding: 24px;
+    }
+}
