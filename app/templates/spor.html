@@ -1,0 +1,144 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>spor | bebu.</title>
+
+    <link rel="stylesheet" href="../static/css/variables.css">
+    <link rel="stylesheet" href="../static/css/style.css">
+    <link rel="stylesheet" href="../static/css/spor.css">
+</head>
+
+<body>
+
+    <!-- NAVİGASYON MENÜSÜ -->
+
+    <header class="header">
+        <nav class="navbar">
+
+            <a href="index.html" class="logo">
+                bebu<span>.</span>
+            </a>
+
+            <div class="nav-links">
+                <a href="index.html">ana sayfa</a>
+                <a href="tarifler.html">tarifler</a>
+                <a href="beslenme.html">beslenme</a>
+                <a href="spor.html">spor</a>
+                <a href="menu.html">günün menüsü</a>
+                <a href="blog.html">blog</a>
+            </div>
+
+            <a href="giris.html" class="login-button">
+                giriş yap
+            </a>
+
+        </nav>
+    </header>
+
+    <main>
+
+        <!-- SAYFA BAŞLIĞI -->
+
+        <section class="page-heading">
+
+            <span class="hero-label">
+                hareket · denge · keşif
+            </span>
+
+            <h1>hareketin keyfini çıkar.</h1>
+
+            <p>
+                farklı spor türlerini ve egzersizleri keşfet.
+            </p>
+
+        </section>
+
+        <section class="sport-container">
+
+            <!-- ARAMA VE FİLTRELEME -->
+
+            <div class="sport-filters">
+
+                <input type="search"
+                       id="arama"
+                       placeholder="egzersiz ara..."
+                       aria-label="egzersiz ara">
+
+                <div class="filter-row">
+
+                    <div class="filter-group">
+
+                        <label for="spor-turu">
+                            spor türü
+                        </label>
+
+                        <select id="spor-turu">
+
+                            <option value="tumu">
+                                tümü
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                    <div class="filter-group">
+
+                        <label for="kas-grubu">
+                            kas grubu
+                        </label>
+
+                        <select id="kas-grubu">
+
+                            <option value="tumu">
+                                tümü
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- SONUÇ BİLGİSİ -->
+
+            <div class="result-bar">
+
+                <p id="sonuc-sayisi"></p>
+
+                <button id="temizle">
+                    filtreleri temizle
+                </button>
+
+            </div>
+
+            <!-- EGZERSİZ KARTLARI -->
+
+            <div class="sport-grid"
+                 id="egzersiz-listesi">
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- ALT BİLGİ -->
+
+    <footer class="footer">
+        <p>© 2026 bebu</p>
+        <p>veritabanı yönetim sistemleri projesi</p>
+    </footer>
+
+    <script src="../static/js/script.js"></script>
+    <script src="../static/js/spor.js"></script>
+
+</body>
+
+</html>
