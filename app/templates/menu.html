@@ -1,0 +1,128 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>günün menüsü | bebu.</title>
+
+    <link rel="stylesheet" href="../static/css/variables.css">
+    <link rel="stylesheet" href="../static/css/style.css">
+    <link rel="stylesheet" href="../static/css/menu.css">
+</head>
+
+<body>
+
+    <!-- NAVİGASYON MENÜSÜ -->
+
+    <header class="header">
+        <nav class="navbar">
+
+            <a href="index.html" class="logo">
+                bebu<span>.</span>
+            </a>
+
+            <div class="nav-links">
+                <a href="index.html">ana sayfa</a>
+                <a href="tarifler.html">tarifler</a>
+                <a href="beslenme.html">beslenme</a>
+                <a href="spor.html">spor</a>
+                <a href="menu.html">günün menüsü</a>
+                <a href="blog.html">blog</a>
+            </div>
+
+            <a href="giris.html" class="login-button">
+                giriş yap
+            </a>
+
+        </nav>
+    </header>
+
+    <main>
+
+        <!-- SAYFA BAŞLIĞI -->
+
+        <section class="page-heading">
+
+            <span class="hero-label">
+                çeşitlilik · lezzet · ilham
+            </span>
+
+            <h1>bugün ne yesek?</h1>
+
+            <p>
+                her güne farklı lezzetler ve öğün fikirleri.
+            </p>
+
+        </section>
+
+        <section class="menu-container">
+
+            <!-- TARİH SEÇİMİ -->
+
+            <div class="date-container">
+
+                <button id="onceki-gun"
+                        class="date-button"
+                        aria-label="önceki gün">
+                    &#10094;
+                </button>
+
+                <div class="date-info">
+
+                    <h2 id="tarih"></h2>
+
+                    <p id="gun"></p>
+
+                </div>
+
+                <button id="sonraki-gun"
+                        class="date-button"
+                        aria-label="sonraki gün">
+                    &#10095;
+                </button>
+
+            </div>
+
+            <div class="today-container">
+
+                <button id="bugune-don"
+                        class="today-button">
+                    bugüne dön
+                </button>
+
+            </div>
+
+            <!-- ÖĞÜN KARTLARI -->
+
+            <div class="daily-menu-grid"
+                 id="menu-listesi">
+            </div>
+
+            <!-- MENÜ AÇIKLAMASI -->
+
+            <p class="menu-note">
+                menüler ilham amaçlıdır; öğünlerini kendi
+                ihtiyaçlarına ve tercihlerine göre
+                çeşitlendirebilirsin.
+            </p>
+
+        </section>
+
+    </main>
+
+    <!-- ALT BİLGİ -->
+
+    <footer class="footer">
+        <p>© 2026 bebu</p>
+        <p>veritabanı yönetim sistemleri projesi</p>
+    </footer>
+
+    <script src="../static/js/script.js"></script>
+    <script src="../static/js/menu.js"></script>
+
+</body>
+
+</html>

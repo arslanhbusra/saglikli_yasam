@@ -241,9 +241,41 @@ temizle.addEventListener("click", filtreleriTemizle);
 
 // BAĞLANTIDAN GELEN BESLENME FİLTRESİ
 
+
+// BAĞLANTIDAN GELEN FİLTRELER
+
 const parametreler = new URLSearchParams(
     window.location.search
 );
+
+
+// BESLENME SAYFASINDAN GELEN FİLTRE
+
+const gelenBeslenme = parametreler.get("beslenme");
+
+if (gelenBeslenme === "vegan" ||
+    gelenBeslenme === "vejetaryen") {
+
+    beslenme.value = gelenBeslenme;
+}
+
+
+// GÜNÜN MENÜSÜNDEN GELEN ARAMA
+
+const gelenArama = parametreler.get("arama");
+
+if (gelenArama !== null) {
+
+    arama.value = gelenArama;
+}
+
+
+// SAYFA İLK AÇILDIĞINDA
+
+mutfaklariGuncelle();
+
+tarifleriFiltrele();
+
 
 const gelenBeslenme = parametreler.get("beslenme");
 
