@@ -86,12 +86,22 @@ function tarifleriGoster(liste) {
 
         let tarif = liste[i];
 
-        let beslenmeEtiketleri = `<span class="recipe-type"> ${tarif.beslenme}</span>`;
+        let beslenmeEtiketleri = `
+            <span class="recipe-type">
+                ${tarif.beslenme}
+            </span>
+        `;
 
-            if (tarif.beslenme === "vegan")
-            {
-            beslenmeEtiketleri += `<span class="recipe-type"> vejetaryen </span>`;
-            }
+        // Vegan tarifler aynı zamanda vejetaryendir.
+
+        if (tarif.beslenme === "vegan") {
+
+            beslenmeEtiketleri += `
+                <span class="recipe-type">
+                    vejetaryen
+                </span>
+            `;
+        }
 
         tarifListesi.innerHTML += `
             <div class="recipe-card ${tarif.renk}">
@@ -114,9 +124,11 @@ function tarifleriGoster(liste) {
         `;
     }
 
-    sonucSayisi.textContent = liste.length + " tarif bulundu";
+    sonucSayisi.textContent =
+        liste.length + " tarif bulundu";
 
     if (liste.length === 0) {
+
         tarifListesi.textContent =
             "aradığın kriterlere uygun tarif bulunamadı.";
     }
@@ -128,6 +140,7 @@ function tarifleriGoster(liste) {
 function mutfaklariGuncelle() {
 
     let secilenKategori = kategori.value;
+
     let mevcutMutfaklar = [];
 
     for (let i = 0; i < tarifler.length; i++) {
@@ -138,12 +151,14 @@ function mutfaklariGuncelle() {
             tarif.kategori === secilenKategori) {
 
             if (!mevcutMutfaklar.includes(tarif.mutfak)) {
+
                 mevcutMutfaklar.push(tarif.mutfak);
             }
         }
     }
 
-    mutfak.innerHTML = '<option value="tumu">tümü</option>';
+    mutfak.innerHTML =
+        '<option value="tumu">tümü</option>';
 
     for (let i = 0; i < mevcutMutfaklar.length; i++) {
 
@@ -160,7 +175,8 @@ function mutfaklariGuncelle() {
 
 function tarifleriFiltrele() {
 
-    let arananKelime = arama.value.toLocaleLowerCase("tr");
+    let arananKelime =
+        arama.value.trim().toLocaleLowerCase("tr");
 
     let secilenKategori = kategori.value;
     let secilenMutfak = mutfak.value;
@@ -172,15 +188,9 @@ function tarifleriFiltrele() {
 
         let tarif = tarifler[i];
 
-        let beslenmeEtiketleri = `<span class="recipe-type">${tarif.beslenme}</span>`;
-
-            if (tarif.beslenme === "vegan")
-            {
-                  beslenmeEtiketleri += `<span class="recipe-type"> vejetaryen </span>`;
-            }
-
         let aramaUygun =
-            tarif.ad.toLocaleLowerCase("tr").includes(arananKelime);
+            tarif.ad.toLocaleLowerCase("tr")
+            .includes(arananKelime);
 
         let kategoriUygun =
             secilenKategori === "tumu" ||
@@ -196,8 +206,10 @@ function tarifleriFiltrele() {
             (secilenBeslenme === "vejetaryen" &&
              tarif.beslenme === "vegan");
 
-        if (aramaUygun && kategoriUygun &&
-            mutfakUygun && beslenmeUygun) {
+        if (aramaUygun &&
+            kategoriUygun &&
+            mutfakUygun &&
+            beslenmeUygun) {
 
             filtrelenenTarifler.push(tarif);
         }
@@ -212,10 +224,14 @@ function tarifleriFiltrele() {
 function filtreleriTemizle() {
 
     arama.value = "";
+
     kategori.value = "tumu";
+
     beslenme.value = "tumu";
 
     mutfaklariGuncelle();
+
+    mutfak.value = "tumu";
 
     tarifleriGoster(tarifler);
 }
@@ -223,23 +239,29 @@ function filtreleriTemizle() {
 
 // OLAY DİNLEYİCİLERİ
 
-arama.addEventListener("input", tarifleriFiltrele);
+arama.addEventListener(
+    "input", tarifleriFiltrele
+);
 
 kategori.addEventListener("change", function() {
 
     mutfaklariGuncelle();
+
     tarifleriFiltrele();
 
 });
 
-mutfak.addEventListener("change", tarifleriFiltrele);
+mutfak.addEventListener(
+    "change", tarifleriFiltrele
+);
 
-beslenme.addEventListener("change", tarifleriFiltrele);
+beslenme.addEventListener(
+    "change", tarifleriFiltrele
+);
 
-temizle.addEventListener("click", filtreleriTemizle);
-
-
-// BAĞLANTIDAN GELEN BESLENME FİLTRESİ
+temizle.addEventListener(
+    "click", filtreleriTemizle
+);
 
 
 // BAĞLANTIDAN GELEN FİLTRELER
@@ -274,19 +296,4 @@ if (gelenArama !== null) {
 
 mutfaklariGuncelle();
 
-tarifleriFiltrele();
-
-
-const gelenBeslenme = parametreler.get("beslenme");
-
-if (gelenBeslenme === "vegan" ||
-    gelenBeslenme === "vejetaryen") {
-
-    beslenme.value = gelenBeslenme;
-}
-
-
-// SAYFA İLK AÇILDIĞINDA
-
-mutfaklariGuncelle();
 tarifleriFiltrele();
