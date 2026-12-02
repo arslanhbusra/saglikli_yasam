@@ -191,3 +191,20 @@
         padding: 24px;
     }
 }
+/* TARİFLERİ KEŞFET BUTONU */
+
+.discover-button {
+    display: inline-block;
+    background-color: var(--background);
+    color: var(--text-primary);
+    padding: 10px 22px;
+    border-radius: var(--radius-xl);
+    margin-top: 24px;
+    font-size: 14px;
+    font-weight: bold;
+    transition: var(--transition);
+}
+
+.discover-button:hover {
+    background-color: var(--limoncello);
+}

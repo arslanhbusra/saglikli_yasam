@@ -239,7 +239,22 @@ beslenme.addEventListener("change", tarifleriFiltrele);
 temizle.addEventListener("click", filtreleriTemizle);
 
 
-// SAYFA İLK AÇILDIĞINDA TÜM TARİFLERİ GÖSTER
+// BAĞLANTIDAN GELEN BESLENME FİLTRESİ
+
+const parametreler = new URLSearchParams(
+    window.location.search
+);
+
+const gelenBeslenme = parametreler.get("beslenme");
+
+if (gelenBeslenme === "vegan" ||
+    gelenBeslenme === "vejetaryen") {
+
+    beslenme.value = gelenBeslenme;
+}
+
+
+// SAYFA İLK AÇILDIĞINDA
 
 mutfaklariGuncelle();
-tarifleriGoster(tarifler);
+tarifleriFiltrele();

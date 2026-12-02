@@ -121,6 +121,26 @@ function kartlariGoster(liste, alan) {
     for (let i = 0; i < liste.length; i++) {
 
         let veri = liste[i];
+        let tarifButonu = "";
+
+        if (veri.ad === "vegan beslenme") {
+
+            tarifButonu = `
+                <a href="tarifler.html?beslenme=vegan"
+                class="discover-button">
+                    tarifleri keşfet →
+                </a>
+            `;
+
+        } else if (veri.ad === "vejetaryen beslenme") {
+
+            tarifButonu = `
+                <a href="tarifler.html?beslenme=vejetaryen"
+                class="discover-button">
+                    tarifleri keşfet →
+                </a>
+            `;
+        }
 
         let besinEtiketleri = "";
 
@@ -152,6 +172,7 @@ function kartlariGoster(liste, alan) {
                     ${besinEtiketleri}
                 </div>
 
+                ${tarifButonu}
             </div>
         `;
     }
