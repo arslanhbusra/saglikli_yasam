@@ -120,6 +120,13 @@ function tarifleriGoster(liste) {
 
                 ${beslenmeEtiketleri}
 
+                <div>
+                    <a href="tarif_detay.html?id=${tarif.tarif_id}"
+                    class="recipe-button">
+                        tarifi incele →
+                    </a>
+                </div>
+
             </div>
         `;
     }

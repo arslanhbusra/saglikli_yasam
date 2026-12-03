@@ -1,0 +1,183 @@
+
+/* TARİF DETAY ALANI */
+
+.recipe-detail-container {
+    max-width: var(--container-width);
+    margin: auto;
+    padding: 50px 24px;
+    min-height: 600px;
+}
+
+
+/* GERİ DÖNME BAĞLANTISI */
+
+.recipe-back {
+    display: inline-block;
+    margin-bottom: 24px;
+    font-size: 14px;
+}
+
+.recipe-back:hover {
+    text-decoration: underline;
+}
+
+
+/* TARİF BAŞLIĞI */
+
+.recipe-detail-header {
+    padding: 40px;
+    border-radius: var(--radius-lg);
+    margin-bottom: 30px;
+}
+
+.detail-icon {
+    font-size: 48px;
+}
+
+.detail-category {
+    font-size: 14px;
+    margin-top: 16px;
+}
+
+.recipe-detail-header h1 {
+    font-size: 44px;
+    font-weight: normal;
+    line-height: 1.2;
+    margin: 16px 0;
+}
+
+.detail-description {
+    font-size: 17px;
+    color: var(--text-primary);
+}
+
+
+/* BESLENME ETİKETLERİ */
+
+.detail-tag {
+    display: inline-block;
+    background-color: var(--background);
+    color: var(--text-primary);
+    padding: 6px 16px;
+    border-radius: var(--radius-xl);
+    font-size: 13px;
+    margin-top: 20px;
+    margin-right: 8px;
+}
+
+
+/* TARİF İÇERİĞİ */
+
+.recipe-detail-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: 24px;
+}
+
+.detail-section {
+    background-color: var(--white);
+    border: 1px solid var(--border-color);
+    padding: 32px;
+    border-radius: var(--radius-lg);
+}
+
+.detail-section h2 {
+    font-size: 30px;
+    font-weight: normal;
+    margin-bottom: 25px;
+}
+
+
+/* MALZEME LİSTESİ */
+
+.ingredient-list {
+    list-style-type: none;
+}
+
+.ingredient-list li {
+    padding: 14px 0;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.ingredient-list li:last-child {
+    border-bottom: none;
+}
+
+.ingredient-list li::before {
+    content: "•";
+    color: var(--fern);
+    margin-right: 12px;
+    font-weight: bold;
+}
+
+
+/* HAZIRLANIŞ LİSTESİ */
+
+.preparation-list {
+    padding-left: 25px;
+}
+
+.preparation-list li {
+    padding: 12px 0 12px 8px;
+    line-height: 1.8;
+}
+
+.preparation-list li::marker {
+    color: var(--text-secondary);
+    font-weight: bold;
+}
+
+
+/* TARİF RENKLERİ */
+
+.card-yellow {
+    background-color: var(--lemonade);
+}
+
+.card-green {
+    background-color: var(--pistachio);
+}
+
+.card-blue {
+    background-color: var(--swimming-pool);
+}
+
+.card-beige {
+    background-color: var(--crisp-linen);
+}
+
+.card-eucalyptus {
+    background-color: var(--eucalyptus);
+}
+
+
+/* HATA MESAJI */
+
+.recipe-error {
+    text-align: center;
+    background-color: var(--crisp-linen);
+    border-radius: var(--radius-lg);
+    padding: 30px;
+}
+
+
+/* MOBİL UYUMLULUK */
+
+@media (max-width: 768px) {
+
+    .recipe-detail-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .recipe-detail-header {
+        padding: 24px;
+    }
+
+    .recipe-detail-header h1 {
+        font-size: 32px;
+    }
+
+    .detail-section {
+        padding: 24px;
+    }
+}

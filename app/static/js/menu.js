@@ -94,12 +94,12 @@ const ogunler = [
 // MEVCUT TARİF İSİMLERİ
 
 const mevcutTarifler = [
-    "mercimek çorbası",
-    "akdeniz salatası",
-    "meyveli yulaf",
-    "sebzeli makarna",
-    "nohut salatası",
-    "muzlu pankek"
+    { tarif_id: 1, ad: "mercimek çorbası" },
+    { tarif_id: 2, ad: "akdeniz salatası" },
+    { tarif_id: 3, ad: "meyveli yulaf" },
+    { tarif_id: 4, ad: "sebzeli makarna" },
+    { tarif_id: 5, ad: "nohut salatası" },
+    { tarif_id: 6, ad: "muzlu pankek" }
 ];
 
 
@@ -174,14 +174,19 @@ function menuyuGoster() {
 
         let butonMetni = "tarifleri keşfet";
 
-        if (mevcutTarifler.includes(yemek)) {
+        for (let j = 0; j < mevcutTarifler.length; j++) {
 
-            tarifBaglantisi =
-                "tarifler.html?arama=" +
-                encodeURIComponent(yemek);
+    if (mevcutTarifler[j].ad === yemek) {
 
-            butonMetni = "tarifi bul";
-        }
+        tarifBaglantisi =
+            "tarif_detay.html?id=" +
+            mevcutTarifler[j].tarif_id;
+
+        butonMetni = "tarifi incele";
+
+        break;
+    }
+}
 
         menuListesi.innerHTML += `
             <div class="meal-card ${ogun.renk}">
