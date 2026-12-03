@@ -1,0 +1,262 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>yönetim paneli | bebu.</title>
+
+    <link rel="stylesheet" href="../static/css/variables.css">
+    <link rel="stylesheet" href="../static/css/style.css">
+    <link rel="stylesheet" href="../static/css/admin.css">
+</head>
+
+<body>
+
+    <!-- ÜST MENÜ -->
+
+    <header class="admin-header">
+
+        <div class="admin-brand">
+
+            <a href="index.html" class="logo">
+                bebu<span>.</span>
+            </a>
+
+            <span>yönetim paneli</span>
+
+        </div>
+
+        <a href="index.html" class="admin-button">
+            siteye dön →
+        </a>
+
+    </header>
+
+    <div class="admin-layout">
+
+        <!-- SOL MENÜ -->
+
+        <aside class="sidebar">
+
+            <p class="sidebar-title">yönetim</p>
+
+            <button class="sidebar-button active"
+                    data-panel="genel">
+                ▦ genel bakış
+            </button>
+
+            <button class="sidebar-button"
+                    data-panel="tarif">
+                🥗 tarif yönetimi
+            </button>
+
+            <button class="sidebar-button"
+                    data-panel="spor">
+                🌿 egzersiz yönetimi
+            </button>
+
+            <button class="sidebar-button"
+                    data-panel="blog">
+                📖 blog yönetimi
+            </button>
+
+            <button class="sidebar-button"
+                    data-panel="menu">
+                📅 menü yönetimi
+            </button>
+
+            <p class="sidebar-title">kullanıcı işlemleri</p>
+
+            <button class="sidebar-button"
+                    data-panel="kullanici">
+                👤 kullanıcılar
+            </button>
+
+            <button class="sidebar-button"
+                    data-panel="yorum">
+                💬 yorumlar
+            </button>
+
+        </aside>
+
+        <!-- ANA İÇERİK -->
+
+        <main class="admin-content">
+
+            <div class="admin-heading">
+
+                <h1 id="panel-baslik">genel bakış.</h1>
+
+                <p>bebu. içerik yönetim sistemi</p>
+
+            </div>
+
+            <p class="admin-notice">
+                geliştirme modu · henüz gerçek veritabanı
+                bağlantısı ve yönetici doğrulaması bulunmuyor.
+            </p>
+
+            <!-- GENEL BAKIŞ -->
+
+            <section id="genel-panel">
+
+                <div class="dashboard-grid">
+
+                    <article class="dashboard-card yellow">
+
+                        <span>🥗</span>
+                        <h2 id="tarif-sayisi">0</h2>
+                        <p>toplam tarif</p>
+
+                    </article>
+
+                    <article class="dashboard-card blue">
+
+                        <span>🌿</span>
+                        <h2 id="spor-sayisi">0</h2>
+                        <p>toplam egzersiz</p>
+
+                    </article>
+
+                    <article class="dashboard-card green">
+
+                        <span>📖</span>
+                        <h2 id="blog-sayisi">0</h2>
+                        <p>toplam blog yazısı</p>
+
+                    </article>
+
+                    <article class="dashboard-card eucalyptus">
+
+                        <span>📅</span>
+                        <h2 id="menu-sayisi">0</h2>
+                        <p>toplam günlük menü</p>
+
+                    </article>
+
+                </div>
+
+                <div class="admin-box">
+
+                    <h2>sistem durumu</h2>
+
+                    <p>✓ kullanıcı arayüzleri hazır</p>
+                    <p>✓ yönetim paneli hazır</p>
+                    <p>○ PostgreSQL bağlantısı bekleniyor</p>
+                    <p>○ gerçek kullanıcı doğrulaması bekleniyor</p>
+
+                </div>
+
+            </section>
+
+            <!-- KAYIT YÖNETİMİ -->
+
+            <section id="yonetim-panel" class="hidden">
+
+                <div class="management-toolbar">
+
+                    <input type="search"
+                           id="kayit-arama"
+                           placeholder="kayıt ara..."
+                           aria-label="kayıt ara">
+
+                    <button id="yeni-kayit"
+                            class="admin-button">
+                        + yeni kayıt
+                    </button>
+
+                </div>
+
+                <!-- EKLEME VE DÜZENLEME FORMU -->
+
+                <form id="kayit-form"
+                      class="admin-box hidden">
+
+                    <h2 id="form-baslik">
+                        yeni kayıt ekle
+                    </h2>
+
+                    <div id="form-alanlari">
+                    </div>
+
+                    <div class="form-actions">
+
+                        <button type="submit"
+                                class="admin-button">
+                            kaydet
+                        </button>
+
+                        <button type="button"
+                                id="vazgec"
+                                class="secondary-button">
+                            vazgeç
+                        </button>
+
+                    </div>
+
+                </form>
+
+                <p id="islem-mesaji" role="status"></p>
+
+                <p id="kayit-sayisi"></p>
+
+                <!-- KAYIT TABLOSU -->
+
+                <div class="table-container">
+
+                    <table class="admin-table">
+
+                        <thead>
+
+                            <tr>
+                                <th>id</th>
+                                <th>ad / başlık</th>
+                                <th>bilgi</th>
+                                <th>işlemler</th>
+                            </tr>
+
+                        </thead>
+
+                        <tbody id="kayit-listesi">
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+            <!-- HENÜZ AKTİF OLMAYAN MODÜLLER -->
+
+            <section id="bekleyen-panel" class="hidden">
+
+                <div class="admin-box">
+
+                    <h2 id="bekleyen-baslik"></h2>
+
+                    <p>
+                        bu bölüm PostgreSQL veritabanı
+                        bağlantısından sonra aktif edilecek.
+                    </p>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <footer class="footer">
+        <p>© 2026 bebu.</p>
+        <p>veritabanı yönetim sistemleri projesi</p>
+    </footer>
+
+    <script src="../static/js/admin.js"></script>
+
+</body>
+
+</html>
