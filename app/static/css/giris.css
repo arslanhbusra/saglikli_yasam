@@ -1,0 +1,250 @@
+
+/* GİRİŞ VE KAYIT ALANI */
+
+.auth-container {
+    min-height: 80vh;
+    padding: 60px 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--crisp-linen);
+}
+
+
+/* FORM KARTI */
+
+.auth-card {
+    width: 100%;
+    max-width: 460px;
+    background-color: var(--background);
+    padding: 40px;
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-md);
+}
+
+
+/* KARŞILAMA ALANI */
+
+.auth-heading {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.auth-logo {
+    font-family: var(--font-heading);
+    font-size: 48px;
+    font-weight: bold;
+}
+
+.auth-logo span {
+    color: var(--fern);
+}
+
+.auth-heading h1 {
+    font-size: 30px;
+    font-weight: normal;
+    margin: 16px 0 10px;
+}
+
+.auth-heading p {
+    font-size: 15px;
+    color: var(--text-secondary);
+}
+
+
+/* SEKME BUTONLARI */
+
+.auth-tabs {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 30px;
+}
+
+.auth-tab {
+    flex: 1;
+    background-color: var(--crisp-linen);
+    color: var(--text-primary);
+    border: none;
+    border-radius: var(--radius-xl);
+    padding: 12px;
+    font-size: 15px;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.auth-tab:hover {
+    background-color: var(--eucalyptus);
+}
+
+.auth-tab.active {
+    background-color: var(--fern);
+    font-weight: bold;
+}
+
+
+/* FORM ALANLARI */
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 14px;
+    margin-bottom: 8px;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 14px;
+    background-color: var(--white);
+    color: var(--text-primary);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    font-family: var(--font-body);
+    font-size: 15px;
+}
+
+.form-group input:focus {
+    outline: 2px solid var(--fern);
+}
+
+
+/* ŞİFRE GÖSTERME BUTONU */
+
+.password-container {
+    position: relative;
+}
+
+.password-container input {
+    padding-right: 75px;
+}
+
+.password-button {
+    position: absolute;
+    right: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    color: var(--text-secondary);
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.password-button:hover {
+    text-decoration: underline;
+}
+
+
+/* FORM GÖNDERME BUTONU */
+
+.submit-button {
+    width: 100%;
+    background-color: var(--limoncello);
+    color: var(--text-primary);
+    border: none;
+    border-radius: var(--radius-xl);
+    padding: 14px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: var(--transition);
+    margin-top: 10px;
+}
+
+.submit-button:hover {
+    background-color: var(--lemonade);
+}
+
+
+/* GİRİŞ VE KAYIT ARASINDA GEÇİŞ */
+
+.auth-switch {
+    text-align: center;
+    font-size: 14px;
+    margin-top: 24px;
+    color: var(--text-secondary);
+}
+
+.text-button {
+    background: none;
+    border: none;
+    color: var(--text-primary);
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    text-decoration: underline;
+}
+
+
+/* FORM MESAJLARI */
+
+.form-message {
+    font-size: 14px;
+    text-align: center;
+    border-radius: var(--radius-sm);
+}
+
+.form-message.error {
+    background-color: var(--crisp-linen);
+    color: #943C32;
+    padding: 12px;
+    margin-top: 20px;
+}
+
+.form-message.info {
+    background-color: var(--swimming-pool);
+    color: var(--text-primary);
+    padding: 12px;
+    margin-top: 20px;
+}
+
+.demo-note {
+    text-align: center;
+    font-size: 12px;
+    color: var(--text-secondary);
+    margin-top: 24px;
+}
+
+
+/* ANA SAYFAYA DÖN */
+
+.back-link {
+    margin-top: 24px;
+    font-size: 14px;
+}
+
+.back-link:hover {
+    text-decoration: underline;
+}
+
+
+/* GİZLİ FORM */
+
+.hidden {
+    display: none;
+}
+
+
+/* MOBİL UYUMLULUK */
+
+@media (max-width: 600px) {
+
+    .auth-container {
+        padding: 35px 16px;
+    }
+
+    .auth-card {
+        padding: 25px;
+    }
+
+    .auth-heading h1 {
+        font-size: 26px;
+    }
+
+    .auth-logo {
+        font-size: 40px;
+    }
+}

@@ -1,0 +1,278 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>giriş yap | bebu.</title>
+
+    <link rel="stylesheet" href="../static/css/variables.css">
+    <link rel="stylesheet" href="../static/css/style.css">
+    <link rel="stylesheet" href="../static/css/giris.css">
+</head>
+
+<body>
+
+    <!-- NAVİGASYON MENÜSÜ -->
+
+    <header class="header">
+        <nav class="navbar">
+
+            <a href="index.html" class="logo">
+                bebu<span>.</span>
+            </a>
+
+            <div class="nav-links">
+                <a href="index.html">ana sayfa</a>
+                <a href="tarifler.html">tarifler</a>
+                <a href="beslenme.html">beslenme</a>
+                <a href="spor.html">spor</a>
+                <a href="menu.html">günün menüsü</a>
+                <a href="blog.html">blog</a>
+            </div>
+
+        </nav>
+    </header>
+
+    <main class="auth-container">
+
+        <div class="auth-card">
+
+            <!-- KARŞILAMA ALANI -->
+
+            <div class="auth-heading">
+
+                <a href="index.html" class="auth-logo">
+                    bebu<span>.</span>
+                </a>
+
+                <h1 id="form-baslik">
+                    yeniden hoş geldin.
+                </h1>
+
+                <p id="form-aciklama">
+                    sağlıklı yaşam yolculuğuna devam et.
+                </p>
+
+            </div>
+
+            <!-- SEKME BUTONLARI -->
+
+            <div class="auth-tabs">
+
+                <button type="button"
+                        id="giris-tab"
+                        class="auth-tab active">
+
+                    giriş yap
+
+                </button>
+
+                <button type="button"
+                        id="kayit-tab"
+                        class="auth-tab">
+
+                    kayıt ol
+
+                </button>
+
+            </div>
+
+            <!-- GİRİŞ FORMU -->
+
+            <form id="giris-form" novalidate>
+
+                <div class="form-group">
+
+                    <label for="giris-email">
+                        e-posta
+                    </label>
+
+                    <input type="email"
+                           id="giris-email"
+                           placeholder="ornek@email.com"
+                           autocomplete="email"
+                           required>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="giris-sifre">
+                        şifre
+                    </label>
+
+                    <div class="password-container">
+
+                        <input type="password"
+                               id="giris-sifre"
+                               placeholder="şifreni gir"
+                               autocomplete="current-password"
+                               required>
+
+                        <button type="button"
+                                id="giris-sifre-goster"
+                                class="password-button">
+
+                            göster
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <button type="submit"
+                        class="submit-button">
+
+                    giriş yap →
+
+                </button>
+
+                <p class="auth-switch">
+
+                    henüz bir hesabın yok mu?
+
+                    <button type="button"
+                            id="kayita-gec"
+                            class="text-button">
+
+                        kayıt ol
+
+                    </button>
+
+                </p>
+
+            </form>
+
+            <!-- KAYIT FORMU -->
+
+            <form id="kayit-form" class="hidden" novalidate>
+
+                <div class="form-group">
+
+                    <label for="kayit-ad">
+                        ad soyad
+                    </label>
+
+                    <input type="text"
+                           id="kayit-ad"
+                           placeholder="adını ve soyadını gir"
+                           autocomplete="name"
+                           required>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="kayit-email">
+                        e-posta
+                    </label>
+
+                    <input type="email"
+                           id="kayit-email"
+                           placeholder="ornek@email.com"
+                           autocomplete="email"
+                           required>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="kayit-sifre">
+                        şifre
+                    </label>
+
+                    <div class="password-container">
+
+                        <input type="password"
+                               id="kayit-sifre"
+                               placeholder="en az 8 karakter"
+                               autocomplete="new-password"
+                               minlength="8"
+                               required>
+
+                        <button type="button"
+                                id="kayit-sifre-goster"
+                                class="password-button">
+
+                            göster
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="sifre-tekrar">
+                        şifre tekrar
+                    </label>
+
+                    <input type="password"
+                           id="sifre-tekrar"
+                           placeholder="şifreni tekrar gir"
+                           autocomplete="new-password"
+                           required>
+
+                </div>
+
+                <button type="submit"
+                        class="submit-button">
+
+                    kayıt ol →
+
+                </button>
+
+                <p class="auth-switch">
+
+                    zaten bir hesabın var mı?
+
+                    <button type="button"
+                            id="girise-gec"
+                            class="text-button">
+
+                        giriş yap
+
+                    </button>
+
+                </p>
+
+            </form>
+
+            <!-- FORM MESAJLARI -->
+
+            <p id="form-mesaj"
+               class="form-message"
+               role="status">
+            </p>
+
+            <p class="demo-note">
+                bu form geliştirme aşamasındadır.
+                test için gerçek kişisel bilgilerini kullanma.
+            </p>
+
+        </div>
+
+        <a href="index.html" class="back-link">
+            ← ana sayfaya dön
+        </a>
+
+    </main>
+
+    <!-- ALT BİLGİ -->
+
+    <footer class="footer">
+        <p>© 2026 bebu</p>
+        <p>veritabanı yönetim sistemleri projesi</p>
+    </footer>
+
+    <script src="../static/js/script.js"></script>
+    <script src="../static/js/giris.js"></script>
+
+</body>
+
+</html>
