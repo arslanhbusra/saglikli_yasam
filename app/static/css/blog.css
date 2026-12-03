@@ -1,0 +1,262 @@
+
+/* SAYFA BAŞLIĞI */
+
+.page-heading {
+    background-color: var(--crisp-linen);
+    text-align: center;
+    padding: 65px 24px;
+}
+
+.page-heading h1 {
+    font-size: 52px;
+    font-weight: normal;
+    margin: 16px 0;
+}
+
+.page-heading p {
+    color: var(--text-secondary);
+    font-size: 18px;
+}
+
+
+/* BLOG ALANI */
+
+.blog-container {
+    max-width: var(--container-width);
+    margin: auto;
+    padding: 50px 24px;
+    min-height: 500px;
+}
+
+
+/* ARAMA ALANI */
+
+.blog-search input {
+    width: 100%;
+    padding: 16px;
+    background-color: var(--white);
+    color: var(--text-primary);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    font-family: var(--font-body);
+    font-size: 16px;
+}
+
+.blog-search input:focus {
+    outline: 2px solid var(--fern);
+}
+
+
+/* KATEGORİ BUTONLARI */
+
+.blog-categories {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 24px 0;
+}
+
+.category-button {
+    background-color: var(--crisp-linen);
+    color: var(--text-primary);
+    border: none;
+    padding: 10px 24px;
+    border-radius: var(--radius-xl);
+    font-size: 15px;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.category-button:hover {
+    background-color: var(--eucalyptus);
+}
+
+.category-button.active {
+    background-color: var(--fern);
+    font-weight: bold;
+}
+
+
+/* SONUÇ BİLGİSİ */
+
+.blog-result {
+    color: var(--text-secondary);
+    margin: 25px 0 20px;
+}
+
+
+/* BLOG KARTLARI */
+
+.blog-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+}
+
+.blog-card {
+    padding: 32px;
+    border-radius: var(--radius-lg);
+    transition: var(--transition);
+}
+
+.blog-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-md);
+}
+
+.blog-icon {
+    font-size: 36px;
+}
+
+.blog-category {
+    display: block;
+    font-size: 13px;
+    margin-top: 12px;
+}
+
+.blog-card h3 {
+    font-size: 28px;
+    margin: 12px 0;
+}
+
+.blog-card p {
+    font-size: 15px;
+}
+
+.blog-meta {
+    font-size: 12px;
+    color: var(--text-primary);
+    margin-top: 20px;
+}
+
+
+/* KART RENKLERİ */
+
+.card-green {
+    background-color: var(--pistachio);
+}
+
+.card-blue {
+    background-color: var(--swimming-pool);
+}
+
+.card-beige {
+    background-color: var(--crisp-linen);
+}
+
+.card-yellow {
+    background-color: var(--lemonade);
+}
+
+
+/* BLOG BUTONU */
+
+.blog-button {
+    display: inline-block;
+    background-color: var(--background);
+    color: var(--text-primary);
+    padding: 10px 22px;
+    border-radius: var(--radius-xl);
+    font-size: 14px;
+    font-weight: bold;
+    margin-top: 20px;
+    transition: var(--transition);
+}
+
+.blog-button:hover {
+    background-color: var(--limoncello);
+}
+
+
+/* BLOG DETAY SAYFASI */
+
+.blog-detail-container {
+    max-width: 900px;
+    margin: auto;
+    padding: 50px 24px;
+    min-height: 600px;
+}
+
+.blog-back {
+    display: inline-block;
+    margin-bottom: 24px;
+    font-size: 14px;
+}
+
+.blog-back:hover {
+    text-decoration: underline;
+}
+
+.detail-header {
+    padding: 40px;
+    border-radius: var(--radius-lg);
+}
+
+.detail-header h1 {
+    font-size: 42px;
+    font-weight: normal;
+    line-height: 1.2;
+    margin: 20px 0;
+}
+
+.detail-content {
+    padding: 35px 0;
+    font-size: 17px;
+    line-height: 1.9;
+}
+
+.detail-content p {
+    margin-bottom: 20px;
+}
+
+
+/* YORUM ALANI */
+
+.comments-section {
+    border-top: 1px solid var(--border-color);
+    padding-top: 30px;
+}
+
+.comments-section h2 {
+    font-size: 30px;
+    font-weight: normal;
+    margin-bottom: 20px;
+}
+
+.no-comments {
+    color: var(--text-secondary);
+    margin-bottom: 24px;
+}
+
+.comment-login {
+    background-color: var(--eucalyptus);
+    border-radius: var(--radius-lg);
+    padding: 24px;
+    text-align: center;
+}
+
+
+/* MOBİL UYUMLULUK */
+
+@media (max-width: 600px) {
+
+    .blog-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .page-heading h1 {
+        font-size: 36px;
+    }
+
+    .detail-header {
+        padding: 24px;
+    }
+
+    .detail-header h1 {
+        font-size: 30px;
+    }
+
+    .blog-card {
+        padding: 24px;
+    }
+}

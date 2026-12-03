@@ -1,0 +1,126 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>blog | bebu.</title>
+
+    <link rel="stylesheet" href="../static/css/variables.css">
+    <link rel="stylesheet" href="../static/css/style.css">
+    <link rel="stylesheet" href="../static/css/blog.css">
+</head>
+
+<body>
+
+    <!-- NAVİGASYON MENÜSÜ -->
+
+    <header class="header">
+        <nav class="navbar">
+
+            <a href="index.html" class="logo">
+                bebu<span>.</span>
+            </a>
+
+            <div class="nav-links">
+                <a href="index.html">ana sayfa</a>
+                <a href="tarifler.html">tarifler</a>
+                <a href="beslenme.html">beslenme</a>
+                <a href="spor.html">spor</a>
+                <a href="menu.html">günün menüsü</a>
+                <a href="blog.html">blog</a>
+            </div>
+
+            <a href="giris.html" class="login-button">
+                giriş yap
+            </a>
+
+        </nav>
+    </header>
+
+    <main>
+
+        <!-- SAYFA BAŞLIĞI -->
+
+        <section class="page-heading">
+
+            <span class="hero-label">
+                oku · keşfet · ilham al
+            </span>
+
+            <h1>yaşam blogu.</h1>
+
+            <p>
+                iyi yaşama dair küçük notlar
+                ve ilham veren yazılar.
+            </p>
+
+        </section>
+
+        <section class="blog-container">
+
+            <!-- ARAMA ALANI -->
+
+            <div class="blog-search">
+
+                <input type="search"
+                       id="blog-arama"
+                       placeholder="blog yazısı ara..."
+                       aria-label="blog yazısı ara">
+
+            </div>
+
+            <!-- KATEGORİ BUTONLARI -->
+
+            <div class="blog-categories">
+
+                <button class="category-button active"
+                        data-kategori="tumu">
+                    tümü
+                </button>
+
+                <button class="category-button"
+                        data-kategori="beslenme">
+                    beslenme
+                </button>
+
+                <button class="category-button"
+                        data-kategori="spor">
+                    spor
+                </button>
+
+                <button class="category-button"
+                        data-kategori="yasam">
+                    yaşam
+                </button>
+
+            </div>
+
+            <!-- SONUÇ SAYISI -->
+
+            <p id="blog-sonuc" class="blog-result"></p>
+
+            <!-- BLOG KARTLARI -->
+
+            <div class="blog-grid" id="blog-listesi">
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- ALT BİLGİ -->
+
+    <footer class="footer">
+        <p>© 2026 bebu</p>
+        <p>veritabanı yönetim sistemleri projesi</p>
+    </footer>
+
+    <script src="../static/js/script.js"></script>
+    <script src="../static/js/blog.js"></script>
+
+</body>
+
+</html>
