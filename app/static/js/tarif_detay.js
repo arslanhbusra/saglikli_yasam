@@ -253,9 +253,15 @@ function tarifDetayiniGoster() {
     tarifBaslik.innerHTML = `
         <div class="recipe-detail-header ${tarif.renk}">
 
-            <span class="detail-icon">
-                ${tarif.emoji}
-            </span>
+            <div class="card-top">
+
+    <span class="detail-icon">
+        ${tarif.emoji}
+    </span>
+
+    ${favoriButonuOlustur(tarif.tarif_id)}
+
+</div>
 
             <p class="detail-category">
                 ${tarif.kategori} · ${tarif.mutfak}
@@ -309,3 +315,4 @@ function tarifDetayiniGoster() {
 // SAYFA İLK AÇILDIĞINDA
 
 tarifDetayiniGoster();
+favoriButonlariniGuncelle();

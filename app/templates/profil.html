@@ -1,0 +1,170 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>profilim | bebu.</title>
+
+    <link rel="stylesheet" href="../static/css/variables.css">
+    <link rel="stylesheet" href="../static/css/style.css">
+    <link rel="stylesheet" href="../static/css/profil.css">
+</head>
+
+<body>
+
+    <!-- NAVİGASYON MENÜSÜ -->
+
+    <header class="header">
+        <nav class="navbar">
+
+            <a href="index.html" class="logo">
+                bebu<span>.</span>
+            </a>
+
+            <div class="nav-links">
+                <a href="index.html">ana sayfa</a>
+                <a href="tarifler.html">tarifler</a>
+                <a href="beslenme.html">beslenme</a>
+                <a href="spor.html">spor</a>
+                <a href="menu.html">günün menüsü</a>
+                <a href="blog.html">blog</a>
+            </div>
+
+            <a href="giris.html" class="login-button">
+                giriş yap
+            </a>
+
+        </nav>
+    </header>
+
+    <main>
+
+        <!-- PROFİL BAŞLIĞI -->
+
+        <section class="profile-heading">
+
+            <div class="profile-avatar">
+                👤
+            </div>
+
+            <h1>benim bebu'm.</h1>
+
+            <p>sevdiğin tarifler, sana ait bir köşe.</p>
+
+        </section>
+
+        <section class="profile-container">
+
+            <!-- PROFİL ÖZETİ -->
+
+            <div class="profile-summary">
+
+                <article class="summary-card favorite-summary">
+
+                    <span>♡</span>
+
+                    <h2 id="favori-sayisi">0</h2>
+
+                    <p>favori tarif</p>
+
+                </article>
+
+                <article class="summary-card account-summary">
+
+                    <span>👤</span>
+
+                    <h2>misafir</h2>
+
+                    <p>hesap durumu</p>
+
+                </article>
+
+            </div>
+
+            <!-- HESAP BİLGİLERİ -->
+
+            <section class="account-info">
+
+                <h2>hesap bilgilerim</h2>
+
+                <p>
+                    şu anda misafir olarak bebu'yu
+                    keşfediyorsun.
+                </p>
+
+                <p>
+                    kaydettiğin favoriler bu tarayıcıda
+                    saklanmaktadır.
+                </p>
+
+                <a href="giris.html" class="profile-button">
+                    giriş yap veya kayıt ol →
+                </a>
+
+            </section>
+
+            <!-- FAVORİ TARİFLER -->
+
+            <section class="favorites-section">
+
+                <div class="favorites-heading">
+
+                    <h2>favori tariflerim</h2>
+
+                    <a href="tarifler.html">
+                        tarifleri keşfet →
+                    </a>
+
+                </div>
+
+                <div class="favorites-grid"
+                     id="favori-listesi">
+                </div>
+
+                <!-- FAVORİ BULUNAMADIĞINDA -->
+
+                <div id="bos-favoriler"
+                     class="empty-favorites hidden">
+
+                    <span>♡</span>
+
+                    <h3>henüz favori tarifin yok.</h3>
+
+                    <p>
+                        sevdiğin tarifleri kalp simgesine
+                        tıklayarak kaydedebilirsin.
+                    </p>
+
+                    <a href="tarifler.html"
+                       class="profile-button">
+
+                        tarifleri keşfet →
+
+                    </a>
+
+                </div>
+
+            </section>
+
+        </section>
+
+    </main>
+
+    <!-- ALT BİLGİ -->
+
+    <footer class="footer">
+        <p>© 2026 bebu</p>
+        <p>veritabanı yönetim sistemleri projesi</p>
+    </footer>
+
+    <script src="../static/js/script.js"></script>
+    <script src="../static/js/favoriler.js"></script>
+    <script src="../static/js/profil.js"></script>
+
+</body>
+
+</html>

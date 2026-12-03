@@ -1,0 +1,293 @@
+
+/* PROFİL BAŞLIĞI */
+
+.profile-heading {
+    background-color: var(--crisp-linen);
+    text-align: center;
+    padding: 65px 24px;
+}
+
+.profile-avatar {
+    width: 90px;
+    height: 90px;
+    background-color: var(--pistachio);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 40px;
+    margin: 0 auto 20px;
+}
+
+.profile-heading h1 {
+    font-size: 52px;
+    font-weight: normal;
+    margin-bottom: 16px;
+}
+
+.profile-heading p {
+    color: var(--text-secondary);
+    font-size: 18px;
+}
+
+
+/* PROFİL ALANI */
+
+.profile-container {
+    max-width: var(--container-width);
+    margin: auto;
+    padding: 50px 24px;
+    min-height: 500px;
+}
+
+
+/* PROFİL ÖZETİ */
+
+.profile-summary {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+    margin-bottom: 30px;
+}
+
+.summary-card {
+    text-align: center;
+    padding: 30px;
+    border-radius: var(--radius-lg);
+}
+
+.summary-card span {
+    font-size: 32px;
+}
+
+.summary-card h2 {
+    font-size: 36px;
+    margin: 10px 0;
+    font-weight: normal;
+}
+
+.favorite-summary {
+    background-color: var(--eucalyptus);
+}
+
+.account-summary {
+    background-color: var(--lemonade);
+}
+
+
+/* HESAP BİLGİLERİ */
+
+.account-info {
+    background-color: var(--white);
+    border: 1px solid var(--border-color);
+    padding: 32px;
+    border-radius: var(--radius-lg);
+    margin-bottom: 50px;
+}
+
+.account-info h2 {
+    font-size: 28px;
+    font-weight: normal;
+    margin-bottom: 16px;
+}
+
+.account-info p {
+    margin-bottom: 8px;
+    color: var(--text-secondary);
+}
+
+
+/* PROFİL BUTONU */
+
+.profile-button {
+    display: inline-block;
+    background-color: var(--limoncello);
+    color: var(--text-primary);
+    padding: 12px 24px;
+    border-radius: var(--radius-xl);
+    font-weight: bold;
+    font-size: 14px;
+    margin-top: 20px;
+    transition: var(--transition);
+}
+
+.profile-button:hover {
+    background-color: var(--lemonade);
+}
+
+
+/* FAVORİ TARİFLER BAŞLIĞI */
+
+.favorites-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 30px;
+}
+
+.favorites-heading h2 {
+    font-size: 32px;
+    font-weight: normal;
+}
+
+.favorites-heading a {
+    font-size: 14px;
+    text-decoration: underline;
+}
+
+
+/* FAVORİ TARİF KARTLARI */
+
+.favorites-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+.favorite-card {
+    padding: 30px;
+    border-radius: var(--radius-lg);
+    transition: var(--transition);
+}
+
+.favorite-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-md);
+}
+
+.favorite-icon {
+    font-size: 36px;
+}
+
+.favorite-info {
+    font-size: 13px;
+    margin-top: 16px;
+}
+
+.favorite-card h3 {
+    font-size: 26px;
+    margin: 12px 0;
+}
+
+
+/* KART BUTONLARI */
+
+.favorite-detail-button {
+    display: inline-block;
+    background-color: var(--background);
+    padding: 10px 20px;
+    border-radius: var(--radius-xl);
+    font-size: 14px;
+    font-weight: bold;
+    margin-top: 16px;
+    transition: var(--transition);
+}
+
+.favorite-detail-button:hover {
+    background-color: var(--limoncello);
+}
+
+.remove-favorite {
+    display: block;
+    background: none;
+    border: none;
+    color: var(--text-primary);
+    text-decoration: underline;
+    font-size: 13px;
+    cursor: pointer;
+    margin-top: 16px;
+}
+
+
+/* KART RENKLERİ */
+
+.card-yellow {
+    background-color: var(--lemonade);
+}
+
+.card-green {
+    background-color: var(--pistachio);
+}
+
+.card-blue {
+    background-color: var(--swimming-pool);
+}
+
+.card-beige {
+    background-color: var(--crisp-linen);
+}
+
+.card-eucalyptus {
+    background-color: var(--eucalyptus);
+}
+
+
+/* BOŞ FAVORİ ALANI */
+
+.empty-favorites {
+    background-color: var(--white);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    padding: 50px 24px;
+    text-align: center;
+}
+
+.empty-favorites span {
+    font-size: 55px;
+    color: var(--fern);
+}
+
+.empty-favorites h3 {
+    font-size: 26px;
+    margin: 15px 0;
+}
+
+.empty-favorites p {
+    color: var(--text-secondary);
+}
+
+
+/* GİZLİ ALAN */
+
+.hidden {
+    display: none;
+}
+
+
+/* MOBİL UYUMLULUK */
+
+@media (max-width: 900px) {
+
+    .favorites-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+
+    .favorites-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .profile-heading h1 {
+        font-size: 36px;
+    }
+
+    .summary-card {
+        padding: 20px;
+    }
+
+    .summary-card h2 {
+        font-size: 28px;
+    }
+
+    .favorites-heading h2 {
+        font-size: 28px;
+    }
+
+    .account-info {
+        padding: 24px;
+    }
+}

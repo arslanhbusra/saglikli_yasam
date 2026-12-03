@@ -78,6 +78,9 @@ const temizle = document.getElementById("temizle");
 
 // TARİFLERİ EKRANDA GÖSTERME
 
+
+// TARİFLERİ EKRANDA GÖSTERME
+
 function tarifleriGoster(liste) {
 
     tarifListesi.innerHTML = "";
@@ -92,8 +95,6 @@ function tarifleriGoster(liste) {
             </span>
         `;
 
-        // Vegan tarifler aynı zamanda vejetaryendir.
-
         if (tarif.beslenme === "vegan") {
 
             beslenmeEtiketleri += `
@@ -106,9 +107,15 @@ function tarifleriGoster(liste) {
         tarifListesi.innerHTML += `
             <div class="recipe-card ${tarif.renk}">
 
-                <span class="recipe-icon">
-                    ${tarif.emoji}
-                </span>
+                <div class="card-top">
+
+                    <span class="recipe-icon">
+                        ${tarif.emoji}
+                    </span>
+
+                    ${favoriButonuOlustur(tarif.tarif_id)}
+
+                </div>
 
                 <p class="recipe-info">
                     ${tarif.kategori} · ${tarif.mutfak}
@@ -121,10 +128,14 @@ function tarifleriGoster(liste) {
                 ${beslenmeEtiketleri}
 
                 <div>
+
                     <a href="tarif_detay.html?id=${tarif.tarif_id}"
-                    class="recipe-button">
+                       class="recipe-button">
+
                         tarifi incele →
+
                     </a>
+
                 </div>
 
             </div>
@@ -139,7 +150,10 @@ function tarifleriGoster(liste) {
         tarifListesi.textContent =
             "aradığın kriterlere uygun tarif bulunamadı.";
     }
+
+    favoriButonlariniGuncelle();
 }
+
 
 
 // KATEGORİYE GÖRE MUTFAKLARI GÜNCELLEME
