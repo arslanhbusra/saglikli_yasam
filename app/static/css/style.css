@@ -1,4 +1,3 @@
-
 * {
     margin: 0;
     padding: 0;
@@ -16,7 +15,9 @@ body {
     line-height: 1.6;
 }
 
-h1, h2, h3 {
+h1,
+h2,
+h3 {
     font-family: var(--font-heading);
 }
 
@@ -250,4 +251,57 @@ a {
     display: flex;
     align-items: center;
     justify-content: space-between;
+}
+
+.tarif-video-karti {
+    margin-top: 24px;
+}
+
+.tarif-video-karti a {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 20px 24px;
+    border: 1px solid #e7b5ad;
+    border-radius: 20px;
+    background-color: #fbe8e4;
+    color: #713c35;
+    text-decoration: none;
+}
+
+.tarif-video-karti a:hover,
+.tarif-video-karti a:focus-visible {
+    background-color: #f7dcd6;
+    border-color: #bb756b;
+}
+
+.tarif-video-karti a:focus-visible {
+    outline: 3px solid #994a40;
+    outline-offset: 3px;
+}
+
+.video-oynat {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 48px;
+    height: 34px;
+    border-radius: 10px;
+    background-color: #a5483e;
+    color: white;
+    font-size: 18px;
+}
+
+.video-metin {
+    display: grid;
+    gap: 4px;
+}
+
+.video-metin strong {
+    font-size: 1.2rem;
+}
+
+.video-ok {
+    margin-left: auto;
+    font-size: 1.5rem;
 }
