@@ -1,4 +1,3 @@
-
 import json
 
 
@@ -124,13 +123,61 @@ def egzersiz_aktarim_izni(cursor, kayit, api_test=False):
     kaynak_hazirla(kaynak)
 
 
+# Tarifin aktarim iznini kontrol et
+def tarif_aktarim_izni(cursor, kayit, api_test=False):
+
+    kaynak = kayit["kaynak_kaydi"]
+
+    if kaynak.get("kaynak") == "bebu_web":
+        return
+
+    if kaynak.get("kaynak") != "TheMealDB":
+        raise ValueError("Desteklenmeyen tarif kaynagi.")
+
+    if not api_test:
+        raise ValueError("API tarif aktarim izni verilmemis.")
+
+    test_host = (
+        "ep-lucky-rain-bjxg4gh4.c-3.eu-west-2.aws.neon.tech"
+    )
+
+    if cursor.connection.info.host != test_host:
+        raise ValueError(
+            "API tarif aktarimi sadece test ortaminda yapilabilir."
+        )
+
+    if kaynak.get("kontrol_durumu") != "ozgun_metin_hazir":
+        raise ValueError("Tarif metni hazir degil.")
+
+    if kaynak.get("aktarim_durumu") != "test_adayi":
+        raise ValueError("Tarif aktarim icin hazir degil.")
+
+    izinli_idler = [
+        "52771", "53491", "53467",
+        "52854", "53080", "52855"
+    ]
+
+    if str(kaynak.get("kaynak_id")) not in izinli_idler:
+        raise ValueError("Tarif test listesinde bulunmuyor.")
+
+    if kaynak.get("gorsel_url") or kayit.get("gorsel_url"):
+        raise ValueError("Gorsel kullanim hakki dogrulanmamis.")
+
+    if not kaynak.get("kaynak_url"):
+        raise ValueError("Kaynak URL eksik.")
+
+    if not isinstance(kayit.get("yapilis"), str) or not kayit["yapilis"].strip():
+        raise ValueError("Tarif yapilis metni eksik.")
+
+    kaynak_hazirla(kaynak)
+
+
 # Tarif kaynak bilgisini ekle
-def tarif_kaynagini_ekle(cursor, tarif_id, kayit):
+def tarif_kaynagini_ekle(cursor, tarif_id, kayit, api_test=False):
+
+    tarif_aktarim_izni(cursor, kayit, api_test)
 
     kaynak = kaynak_hazirla(kayit["kaynak_kaydi"])
-
-    if kaynak["kaynak"] != "bebu_web":
-        raise ValueError("API tarifi onay bekliyor.")
 
     cursor.execute("""
         INSERT INTO public.tarif_kaynak

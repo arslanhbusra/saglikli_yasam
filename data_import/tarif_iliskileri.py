@@ -1,12 +1,12 @@
 from aktarim_ortak import kayit_getir_veya_ekle
 from aktarim_ortak import kayit_id_getir
 from protein_eslestir import protein_eslestirme
+from kaynak_sql import tarif_aktarim_izni
 
 # Tarif ile malzeme arasindaki iliskileri ekle
-def tarif_malzemelerini_ekle(cursor, tarif_id, kayit):
+def tarif_malzemelerini_ekle(cursor, tarif_id, kayit, api_test=False):
 
-    if kayit["kaynak_kaydi"]["kaynak"] != "bebu_web":
-        raise ValueError("API tarifi aktarim onayi bekliyor.")
+    tarif_aktarim_izni(cursor, kayit, api_test)
 
     eklenen_sayisi = 0
 
@@ -74,10 +74,9 @@ def tarif_malzemelerini_ekle(cursor, tarif_id, kayit):
     return eklenen_sayisi
 
 # Tarif ile beslenme turu arasindaki iliskileri ekle
-def tarif_beslenmelerini_ekle(cursor, tarif_id, kayit):
+def tarif_beslenmelerini_ekle(cursor, tarif_id, kayit, api_test=False):
 
-    if kayit["kaynak_kaydi"]["kaynak"] != "bebu_web":
-        raise ValueError("API tarifi aktarim onayi bekliyor.")
+    tarif_aktarim_izni(cursor, kayit, api_test)
 
     eklenen_sayisi = 0
 
@@ -119,10 +118,9 @@ def tarif_beslenmelerini_ekle(cursor, tarif_id, kayit):
     return eklenen_sayisi
 
 # Malzeme ile protein turu arasindaki iliskileri ekle
-def malzeme_proteinlerini_ekle(cursor, kayit):
+def malzeme_proteinlerini_ekle(cursor, kayit, api_test=False):
 
-    if kayit["kaynak_kaydi"]["kaynak"] != "bebu_web":
-        raise ValueError("API tarifi aktarim onayi bekliyor.")
+    tarif_aktarim_izni(cursor, kayit, api_test)
 
     eklenen_sayisi = 0
 

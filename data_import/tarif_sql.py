@@ -1,16 +1,16 @@
 from aktarim_ortak import kayit_id_getir
 from aktarim_ortak import kayit_getir_veya_ekle
 from miktar_donustur import isim_duzenle
+from kaynak_sql import tarif_aktarim_izni
 
 
 # Tarifi veritabanina ekle
-def tarif_ekle(cursor, kayit):
+def tarif_ekle(cursor, kayit, api_test=False):
+
+    # Tarifin aktarim iznini kontrol et
+    tarif_aktarim_izni(cursor, kayit, api_test)
 
     kaynak = kayit["kaynak_kaydi"]
-
-    # API kayitlari henuz onaylanmadi
-    if kaynak["kaynak"] != "bebu_web":
-        raise ValueError("API tarifi aktarim onayi bekliyor.")
 
     # Kategori ID degerini bul
     kategori_id = kayit_id_getir(
@@ -70,7 +70,8 @@ def tarif_ekle(cursor, kayit):
 
         # Yalnizca dogrulanan mercimek corbasini kullan
         if (
-            isim_duzenle(kayit["tarif_adi"]) == "mercimek çorbası"
+            kaynak["kaynak"] == "bebu_web"
+            and isim_duzenle(kayit["tarif_adi"]) == "mercimek çorbası"
             and str(kaynak["kaynak_id"]) == "1"
             and eski_yapilis == yeni_yapilis
             and mevcut[3] == kategori_id
