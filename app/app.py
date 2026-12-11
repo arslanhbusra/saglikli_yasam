@@ -1,13 +1,68 @@
-
+import os
+from flask import request
 from flask import Flask, render_template, jsonify, abort
 from app.db import okuma_baglantisi_kur
 from app.routes.tarif_routes import tarif_bp
 from app.routes.spor_routes import spor_bp
 from app.routes.menu_routes import menu_bp
 from app.routes.blog_routes import blog_bp
+from app.routes.kullanici_routes import kullanici_bp
 
 app = Flask(__name__)
 app.json.ensure_ascii = False
+
+# Oturum ayarlari
+app.config["SECRET_KEY"] = os.getenv("BEBU_SECRET_KEY")
+
+app.config["SESSION_COOKIE_HTTPONLY"] = True
+app.config["SESSION_COOKIE_SAMESITE"] = "Lax"
+app.config["SESSION_COOKIE_SECURE"] = False
+
+app.config["SESSION_COOKIE_NAME"] = (
+    "bebu_test_session"
+    if os.getenv("BEBU_DB_MODE") == "test"
+    else "bebu_session"
+)
+
+# Baska sitelerden gelen veri degistirme isteklerini engelle
+@app.before_request
+def istek_guvenligi():
+
+    if request.path.startswith("/api/"):
+
+        if request.method in ("POST", "PUT", "PATCH", "DELETE"):
+
+            origin = request.headers.get("Origin")
+
+            izinli_adresler = [
+                "http://127.0.0.1:5000",
+                "http://localhost:5000"
+            ]
+
+            if origin is not None and origin not in izinli_adresler:
+
+                return jsonify({
+                    "mesaj": "Istek kaynagina izin verilmiyor."
+                }), 403
+
+            if request.headers.get("Sec-Fetch-Site") == "cross-site":
+
+                return jsonify({
+                    "mesaj": "Siteler arasi istege izin verilmiyor."
+                }), 403
+
+
+# API yanitlarinin onbellekte saklanmasini engelle
+@app.after_request
+def api_onbellek_kontrolu(cevap):
+
+    if request.path.startswith("/api/"):
+
+        cevap.headers["Cache-Control"] = "no-store"
+
+    return cevap
+
+app.config["MAX_CONTENT_LENGTH"] = 64 * 1024
 
 @app.after_request
 def karakter_kodlamasi(response):
@@ -22,6 +77,7 @@ app.register_blueprint(tarif_bp)
 app.register_blueprint(spor_bp)
 app.register_blueprint(menu_bp)
 app.register_blueprint(blog_bp)
+app.register_blueprint(kullanici_bp)
 
 
 # Ana sayfa
