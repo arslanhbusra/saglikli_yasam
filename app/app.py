@@ -3,6 +3,7 @@ from flask import Flask, render_template, jsonify, abort
 from app.db import okuma_baglantisi_kur
 from app.routes.tarif_routes import tarif_bp
 from app.routes.spor_routes import spor_bp
+from app.routes.menu_routes import menu_bp
 
 app = Flask(__name__)
 app.json.ensure_ascii = False
@@ -18,6 +19,7 @@ def karakter_kodlamasi(response):
     return response
 app.register_blueprint(tarif_bp)
 app.register_blueprint(spor_bp)
+app.register_blueprint(menu_bp)
 
 
 # Ana sayfa
