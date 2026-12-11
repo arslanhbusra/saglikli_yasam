@@ -4,6 +4,7 @@ from app.db import okuma_baglantisi_kur
 from app.routes.tarif_routes import tarif_bp
 from app.routes.spor_routes import spor_bp
 from app.routes.menu_routes import menu_bp
+from app.routes.blog_routes import blog_bp
 
 app = Flask(__name__)
 app.json.ensure_ascii = False
@@ -20,6 +21,7 @@ def karakter_kodlamasi(response):
 app.register_blueprint(tarif_bp)
 app.register_blueprint(spor_bp)
 app.register_blueprint(menu_bp)
+app.register_blueprint(blog_bp)
 
 
 # Ana sayfa
