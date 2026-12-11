@@ -1,0 +1,126 @@
+[
+    {
+        "kaynak": "bebu_web",
+        "kaynak_id": 1,
+        "ad": "yürüyüş",
+        "spor_turu": "kardiyo",
+        "aciklama": "günlük yaşamda yapılabilen bir hareket etkinliği.",
+        "kas_gruplari": [
+            "bacak",
+            "kalça"
+        ],
+        "ekipmanlar": [],
+        "ekipman_durumu": "belirtilmemiş",
+        "emoji": "🚶",
+        "renk": "card-blue"
+    },
+    {
+        "kaynak": "bebu_web",
+        "kaynak_id": 2,
+        "ad": "bisiklet",
+        "spor_turu": "kardiyo",
+        "aciklama": "açık veya kapalı alanda yapılabilen spor türü.",
+        "kas_gruplari": [
+            "bacak",
+            "kalça"
+        ],
+        "ekipmanlar": [],
+        "ekipman_durumu": "belirtilmemiş",
+        "emoji": "🚲",
+        "renk": "card-blue"
+    },
+    {
+        "kaynak": "bebu_web",
+        "kaynak_id": 3,
+        "ad": "squat",
+        "spor_turu": "kuvvet",
+        "aciklama": "alt vücut kaslarını çalıştıran egzersiz.",
+        "kas_gruplari": [
+            "bacak",
+            "kalça"
+        ],
+        "ekipmanlar": [],
+        "ekipman_durumu": "belirtilmemiş",
+        "emoji": "💪",
+        "renk": "card-green"
+    },
+    {
+        "kaynak": "bebu_web",
+        "kaynak_id": 4,
+        "ad": "şınav",
+        "spor_turu": "kuvvet",
+        "aciklama": "üst vücut kaslarının kullanıldığı egzersiz.",
+        "kas_gruplari": [
+            "göğüs",
+            "kol",
+            "omuz"
+        ],
+        "ekipmanlar": [],
+        "ekipman_durumu": "belirtilmemiş",
+        "emoji": "💪",
+        "renk": "card-green"
+    },
+    {
+        "kaynak": "bebu_web",
+        "kaynak_id": 5,
+        "ad": "plank",
+        "spor_turu": "kuvvet",
+        "aciklama": "merkez bölge kaslarının kullanıldığı egzersiz.",
+        "kas_gruplari": [
+            "karın",
+            "omuz"
+        ],
+        "ekipmanlar": [],
+        "ekipman_durumu": "belirtilmemiş",
+        "emoji": "🌿",
+        "renk": "card-green"
+    },
+    {
+        "kaynak": "bebu_web",
+        "kaynak_id": 6,
+        "ad": "yoga",
+        "spor_turu": "esneklik ve denge",
+        "aciklama": "hareket, denge ve nefes farkındalığını birleştiren etkinlik.",
+        "kas_gruplari": [
+            "sırt",
+            "karın",
+            "bacak"
+        ],
+        "ekipmanlar": [],
+        "ekipman_durumu": "belirtilmemiş",
+        "emoji": "🧘",
+        "renk": "card-beige"
+    },
+    {
+        "kaynak": "bebu_web",
+        "kaynak_id": 7,
+        "ad": "pilates",
+        "spor_turu": "esneklik ve denge",
+        "aciklama": "hareket kontrolü ve beden farkındalığına odaklanan etkinlik.",
+        "kas_gruplari": [
+            "karın",
+            "sırt"
+        ],
+        "ekipmanlar": [],
+        "ekipman_durumu": "belirtilmemiş",
+        "emoji": "🌱",
+        "renk": "card-beige"
+    },
+    {
+        "kaynak": "bebu_web",
+        "kaynak_id": 8,
+        "ad": "yüzme",
+        "spor_turu": "kardiyo",
+        "aciklama": "suda gerçekleştirilen sportif etkinlik.",
+        "kas_gruplari": [
+            "kol",
+            "omuz",
+            "sırt",
+            "bacak"
+        ],
+        "ekipmanlar": [],
+        "ekipman_durumu": "belirtilmemiş",
+        "emoji": "🏊",
+        "renk": "card-blue"
+    }
+]

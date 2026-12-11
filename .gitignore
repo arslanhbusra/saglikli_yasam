@@ -4,3 +4,9 @@ __pycache__/
 venv/
 .venv/
 .DS_Store
+data_import/tarifler.json
+data_import/egzersizler.json
+data_import/tarifler_ham.json
+data_import/egzersizler_ham.json
+data_import/tarifler_duzenlenmis.json
+sema_kontrol.txt
