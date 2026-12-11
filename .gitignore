@@ -15,3 +15,4 @@ data_import/egzersizler_kaynakli.json
 data_import/tarifler_test_adaylari.json
 sema_kontrol.txt
 .env.test
+.venv-1/
