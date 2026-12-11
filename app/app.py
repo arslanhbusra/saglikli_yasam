@@ -7,6 +7,7 @@ from app.routes.spor_routes import spor_bp
 from app.routes.menu_routes import menu_bp
 from app.routes.blog_routes import blog_bp
 from app.routes.kullanici_routes import kullanici_bp
+from app.routes.admin_routes import admin_bp
 
 app = Flask(__name__)
 app.json.ensure_ascii = False
@@ -78,6 +79,7 @@ app.register_blueprint(spor_bp)
 app.register_blueprint(menu_bp)
 app.register_blueprint(blog_bp)
 app.register_blueprint(kullanici_bp)
+app.register_blueprint(admin_bp)
 
 
 # Ana sayfa
