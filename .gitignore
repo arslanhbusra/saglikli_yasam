@@ -9,4 +9,8 @@ data_import/egzersizler.json
 data_import/tarifler_ham.json
 data_import/egzersizler_ham.json
 data_import/tarifler_duzenlenmis.json
+data_import/tarif_kaynak_bilgileri.json
+data_import/egzersiz_kaynak_bilgileri.json
+data_import/egzersizler_kaynakli.json
 sema_kontrol.txt
+.env.test

@@ -1,14 +1,15 @@
+
 from aktarim_ortak import kayit_id_getir
 from aktarim_ortak import kayit_getir_veya_ekle
 from miktar_donustur import isim_duzenle
+from kaynak_sql import egzersiz_aktarim_izni
 
 
 # Egzersizi ve iliskilerini veritabanina ekle
-def egzersiz_ekle(cursor, kayit):
+def egzersiz_ekle(cursor, kayit, api_test=False):
 
-    # API kayitlari henuz aktarima onaylanmadi
-    if kayit["kaynak_kaydi"]["kaynak"] != "bebu_web":
-        raise ValueError("API kaydi aktarim onayi bekliyor.")
+    # Egzersizin aktarim iznini kontrol et
+    egzersiz_aktarim_izni(cursor, kayit, api_test)
 
     # Spor turunun ID degerini bul
     spor_id = kayit_id_getir(
