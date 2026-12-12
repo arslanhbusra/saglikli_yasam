@@ -1,3 +1,4 @@
+
 import os
 from flask import request
 from flask import Flask, render_template, jsonify, abort
@@ -17,13 +18,17 @@ app.config["SECRET_KEY"] = os.getenv("BEBU_SECRET_KEY")
 
 app.config["SESSION_COOKIE_HTTPONLY"] = True
 app.config["SESSION_COOKIE_SAMESITE"] = "Lax"
-app.config["SESSION_COOKIE_SECURE"] = False
+
+yayin_adresi = os.getenv("BEBU_YAYIN_ADRESI", "")
+
+app.config["SESSION_COOKIE_SECURE"] = yayin_adresi.startswith("https://")
 
 app.config["SESSION_COOKIE_NAME"] = (
     "bebu_test_session"
     if os.getenv("BEBU_DB_MODE") == "test"
     else "bebu_session"
 )
+
 
 # Baska sitelerden gelen veri degistirme isteklerini engelle
 @app.before_request
@@ -39,6 +44,9 @@ def istek_guvenligi():
                 "http://127.0.0.1:5000",
                 "http://localhost:5000"
             ]
+
+            if yayin_adresi:
+                izinli_adresler.append(yayin_adresi)
 
             if origin is not None and origin not in izinli_adresler:
 
@@ -63,7 +71,9 @@ def api_onbellek_kontrolu(cevap):
 
     return cevap
 
+
 app.config["MAX_CONTENT_LENGTH"] = 64 * 1024
+
 
 @app.after_request
 def karakter_kodlamasi(response):
@@ -74,6 +84,8 @@ def karakter_kodlamasi(response):
         )
 
     return response
+
+
 app.register_blueprint(tarif_bp)
 app.register_blueprint(spor_bp)
 app.register_blueprint(menu_bp)
