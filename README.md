@@ -237,161 +237,11 @@ Veri değiştirme işlemlerinde kullanıcı yetkileri kontrol edilir. Hata oluş
 
 Tarif silinirken ilgili favori, malzeme ve beslenme kayıtları da dikkate alınmaktadır. Günlük menüde kullanılan bir tarifin silinmesi engellenerek veri bütünlüğü korunmaktadır.
 
-## 11. Kurulum ve Çalıştırma
-
-### Projeyi İndirme
-
-    git clone https://github.com/arslanhbusra/saglikli_yasam.git
-    cd saglikli_yasam
-    git switch main
-
-GitHub deposu özel olduğundan erişim yetkisi gereklidir.
-
-### Sanal Ortam Oluşturma
-
-    python3 -m venv .venv
-
-macOS ve Linux:
-
-    source .venv/bin/activate
-
-Windows PowerShell:
-
-    .venv\Scripts\Activate.ps1
-
-### Python Kütüphanelerini Yükleme
-
-    python -m pip install -r requirements.txt
-
-### Veritabanı Bağlantısı
-
-Proje ana klasöründe `.env` ve `.env.test` dosyaları yetkili veritabanı bağlantı bilgileriyle hazırlanmalıdır.
-
-Her iki dosyada kullanılan değişkenler:
-
-    DB_HOST=
-    DB_PORT=5432
-    DB_NAME=saglikli_yasam
-    DB_USER=
-    DB_PASSWORD=
-
-`.env` ana veritabanı için, `.env.test` ise ayrı test veritabanı için kullanılmaktadır.
-
-Test sunucusu `app/db.py` dosyasındaki `TEST_HOST` değeriyle eşleşmelidir.
-
-Gerçek bağlantı bilgileri güvenlik nedeniyle GitHub deposunda paylaşılmamaktadır.
-
-### Flask Uygulamasını Başlatma
-
-macOS ve Linux üzerinde test ortamında:
-
-    export BEBU_SECRET_KEY=$(python -c "import secrets; print(secrets.token_hex(32))")
-    BEBU_DB_MODE=test python -m app.app
-
-Windows PowerShell üzerinde test ortamında:
-
-    $env:BEBU_SECRET_KEY = (python -c "import secrets; print(secrets.token_hex(32))")
-    $env:BEBU_DB_MODE = "test"
-    python -m app.app
-
-Yerel uygulama adresi:
-
-    http://127.0.0.1:5000
-
-## 12. Veritabanı ve Uygulama Güvenliği
-
-- Veritabanı bağlantı bilgileri ortam değişkenlerinde saklanır.
-- `.env` ve `.env.test` dosyaları GitHub'a yüklenmez.
-- Kullanıcı ve yönetici yetkileri kontrol edilir.
-- Kullanıcı parolaları hash biçiminde saklanır.
-- Kullanıcı oturumları Flask session ile yönetilir.
-- Veri değiştirme isteklerinde Origin ve site kaynaklı istek kontrolleri uygulanır.
-- SQL sorgularında parametreli sorgular kullanılır.
-- Ana veritabanına web uygulaması üzerinden yazma işlemleri engellenir.
-- Test ve sunum ortamları ana veritabanından ayrı tutulur.
-- Yayın ortamında HTTPS ve güvenli oturum çerezi ayarları kullanılır.
-- Sunum veritabanına özel bir PostgreSQL kullanıcısı oluşturulmuştur.
-- Sunum kullanıcısına yalnızca uygulamanın ihtiyaç duyduğu yazma yetkileri verilmiştir.
-
-### Sunum Veritabanı Yetkilendirmeleri
-
-| Yetki | Tablo Sayısı |
-|---|---:|
-| SELECT | 26 |
-| INSERT | 7 |
-| UPDATE | 1 |
-| DELETE | 5 |
-
-Ayrıca gerekli sequence ve SQL fonksiyonu çalıştırma yetkileri tanımlanmıştır.
-
-Sunum verilerinin ve eski hesapların güvenlik kontrolü genel kullanımdan önce tamamlanmalıdır.
-
-## 13. Yayın Ortamı
-
-BeBu uygulaması 13 Aralık 2026 tarihinde Render üzerinden başarıyla yayınlanmıştır.
+## 11. Yayın Ortamı
 
 **Canlı uygulama adresi:** https://bebu-saglikli-yasam.onrender.com
 
-| Özellik | Bilgi |
-|---|---|
-| Hosting hizmeti | Render |
-| Uygulama sunucusu | Gunicorn |
-| Backend | Python / Flask |
-| Veritabanı hizmeti | Neon PostgreSQL |
-| Sunum veritabanı dalı | bebu-sunum |
-| Veritabanı adı | saglikli_yasam |
-| GitHub yayın dalı | main |
-| İlk yayın tarihi | 13 Aralık 2026 |
-
-### Render Yapılandırması
-
-Build Command:
-
-    pip install -r requirements.txt
-
-Start Command:
-
-    gunicorn app.app:app --bind 0.0.0.0:$PORT
-
-Yayın ortamında kullanılan ortam değişkenleri:
-
-    BEBU_DB_MODE=test
-    BEBU_YAYIN_ADRESI=
-    BEBU_SECRET_KEY=
-    BEBU_SUNUM_HOST=
-    BEBU_SUNUM_PASSWORD=
-
-Gizli anahtar ve veritabanı parolası Render ortam değişkenleri bölümünde saklanmaktadır.
-
-Render üzerindeki uygulamanın PostgreSQL veritabanına başarılı şekilde bağlandığı doğrulanmıştır.
-
-Ücretsiz Render hizmetinde uygulama kullanılmadığında uyku moduna geçebilir. Bu nedenle ilk isteğin yanıtlanması normalden uzun sürebilir.
-
-## 14. Testler ve Test Sonuçları
-
-Projenin geliştirilmesi sırasında veritabanı bağlantıları, API işlemleri, kullanıcı yetkilendirmeleri, tarif CRUD işlemleri ve SQL fonksiyonları kontrol edilmiştir.
-
-| Test | Sonuç |
-|---|---|
-| Sunum veritabanı bağlantısı | Başarılı |
-| Tablo okuma yetkileri | 26/26 |
-| Yerel API entegrasyon testleri | 14/14 |
-| Canlı API entegrasyon testleri | 14/14 |
-| SQL fonksiyonlarının arayüz testleri | 4/4 |
-| Trigger testleri | 4/4 |
-| Tarif ekleme | Başarılı |
-| Tarif arama ve listeleme | Başarılı |
-| Tarif güncelleme | Başarılı |
-| Tarif silme | Başarılı |
-| Kullanıcı giriş ve profil işlemleri | Başarılı |
-| Favori tarif işlemleri | Başarılı |
-| Main dalı üzerinden son veritabanı bağlantısı | HTTP 200 |
-
-Giriş yapmamış kullanıcıların profil ve favori bilgilerine erişim isteklerinde HTTP 401 sonucu döndürülmesi beklenen davranıştır.
-
-Canlı veritabanı bağlantısı kontrolünde 13 tarif ve 20 egzersiz kaydı bulunduğu doğrulanmıştır. Başlangıç SQL dosyasındaki kayıt sayıları ile sunum veritabanındaki güncel kayıt sayıları farklı olabilir.
-
-## 15. Git ve GitHub Kullanımı
+## 12. Git ve GitHub Kullanımı
 
 Proje geliştirme sürecinde Git ve GitHub kullanılarak ekip üyelerinin ortak çalışması sağlanmıştır.
 
@@ -410,7 +260,7 @@ GitHub depo adresi:
 
 https://github.com/arslanhbusra/saglikli_yasam
 
-## 16. Projenin Amacı ve Sonuç
+## 13. Projenin Amacı ve Sonuç
 
 Bu proje kapsamında ilişkisel veritabanı tasarımı, varlık bağıntı modeli, ilişkisel şema, tablo ilişkileri, SQL sorguları, fonksiyonlar, trigger'lar, CRUD işlemleri ve veritabanının bir web uygulamasıyla bütünleştirilmesi amaçlanmıştır.
 
