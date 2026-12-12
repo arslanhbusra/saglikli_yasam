@@ -1,72 +1,4 @@
-
-// ÖRNEK TARİF VERİLERİ
-
-const tarifler = [
-    {
-        tarif_id: 1,
-        ad: "mercimek çorbası",
-        kategori: "çorba",
-        mutfak: "türk",
-        beslenme: "vegan",
-        aciklama: "geleneksel ve lezzetli bir çorba.",
-        emoji: "🥣",
-        renk: "card-yellow"
-    },
-    {
-        tarif_id: 2,
-        ad: "akdeniz salatası",
-        kategori: "salata",
-        mutfak: "akdeniz",
-        beslenme: "vejetaryen",
-        aciklama: "taze sebzeler ve zeytinyağı.",
-        emoji: "🥗",
-        renk: "card-green"
-    },
-    {
-        tarif_id: 3,
-        ad: "meyveli yulaf",
-        kategori: "kahvaltı",
-        mutfak: "dünya",
-        beslenme: "vejetaryen",
-        aciklama: "meyveler, süt ve yulaf.",
-        emoji: "🍓",
-        renk: "card-beige"
-    },
-    {
-        tarif_id: 4,
-        ad: "sebzeli makarna",
-        kategori: "ana yemek",
-        mutfak: "italyan",
-        beslenme: "vejetaryen",
-        aciklama: "renkli sebzelerle hazırlanan makarna.",
-        emoji: "🍝",
-        renk: "card-blue"
-    },
-    {
-        tarif_id: 5,
-        ad: "nohut salatası",
-        kategori: "salata",
-        mutfak: "akdeniz",
-        beslenme: "vegan",
-        aciklama: "nohut ve taze yeşillikler.",
-        emoji: "🌿",
-        renk: "card-eucalyptus"
-    },
-    {
-        tarif_id: 6,
-        ad: "muzlu pankek",
-        kategori: "kahvaltı",
-        mutfak: "dünya",
-        beslenme: "vejetaryen",
-        aciklama: "muzlu, yumuşak pankekler.",
-        emoji: "🥞",
-        renk: "card-yellow"
-    }
-];
-
-
 // HTML ELEMANLARINI SEÇME
-
 const tarifListesi = document.getElementById("tarif-listesi");
 const arama = document.getElementById("arama");
 const kategori = document.getElementById("kategori");
@@ -75,246 +7,199 @@ const beslenme = document.getElementById("beslenme");
 const sonucSayisi = document.getElementById("sonuc-sayisi");
 const temizle = document.getElementById("temizle");
 
+let tarifler = [];
+let yukleniyor = false;
+let yuklemeHatasi = false;
+
+// Mevcut kart tasarımına uygun renk ve simgeler
+const kategoriTasarimlari = {
+    "kahvaltı": ["🥞", "card-beige"],
+    "çorba": ["🥣", "card-yellow"],
+    "salata": ["🥗", "card-green"],
+    "ana yemek": ["🍽️", "card-blue"]
+};
+
+function elemanOlustur(tur, sinif, metin) {
+    const eleman = document.createElement(tur);
+    eleman.className = sinif;
+    eleman.textContent = metin;
+    return eleman;
+}
+
+function beslenmeEtiketleri(tarif) {
+    const etiketler = [...tarif.beslenme_turleri];
+    if (etiketler.includes("vegan") && !etiketler.includes("vejetaryen")) {
+        etiketler.push("vejetaryen");
+    }
+    return etiketler;
+}
 
 // TARİFLERİ EKRANDA GÖSTERME
-
-
-// TARİFLERİ EKRANDA GÖSTERME
-
 function tarifleriGoster(liste) {
+    tarifListesi.textContent = "";
 
-    tarifListesi.innerHTML = "";
+    for (const tarif of liste) {
+        const tasarim = kategoriTasarimlari[tarif.kategori] || ["🍽️", "card-eucalyptus"];
+        const kart = elemanOlustur("div", "recipe-card " + tasarim[1], "");
+        const ust = elemanOlustur("div", "card-top", "");
+        ust.appendChild(elemanOlustur("span", "recipe-icon", tasarim[0]));
 
-    for (let i = 0; i < liste.length; i++) {
+        ust.appendChild(gercekFavoriButonu(tarif.tarif_id));
+        kart.appendChild(ust);
 
-        let tarif = liste[i];
+        kart.appendChild(elemanOlustur("p", "recipe-info",
+            tarif.kategori + " · " + (tarif.mutfak || "mutfak belirtilmemiş")));
+        kart.appendChild(elemanOlustur("h3", "", tarif.tarif_adi));
 
-        let beslenmeEtiketleri = `
-            <span class="recipe-type">
-                ${tarif.beslenme}
-            </span>
-        `;
-
-        if (tarif.beslenme === "vegan") {
-
-            beslenmeEtiketleri += `
-                <span class="recipe-type">
-                    vejetaryen
-                </span>
-            `;
+        for (const etiket of beslenmeEtiketleri(tarif)) {
+            kart.appendChild(elemanOlustur("span", "recipe-type", etiket));
         }
 
-        tarifListesi.innerHTML += `
-            <div class="recipe-card ${tarif.renk}">
-
-                <div class="card-top">
-
-                    <span class="recipe-icon">
-                        ${tarif.emoji}
-                    </span>
-
-                    ${favoriButonuOlustur(tarif.tarif_id)}
-
-                </div>
-
-                <p class="recipe-info">
-                    ${tarif.kategori} · ${tarif.mutfak}
-                </p>
-
-                <h3>${tarif.ad}</h3>
-
-                <p>${tarif.aciklama}</p>
-
-                ${beslenmeEtiketleri}
-
-                <div>
-
-                    <a href="tarif_detay.html?id=${tarif.tarif_id}"
-                       class="recipe-button">
-
-                        tarifi incele →
-
-                    </a>
-
-                </div>
-
-            </div>
-        `;
+        const alt = document.createElement("div");
+        const baglanti = elemanOlustur("a", "recipe-button", "tarifi incele →");
+        baglanti.href = "tarif_detay.html?id=" + tarif.tarif_id;
+        alt.appendChild(baglanti);
+        kart.appendChild(alt);
+        tarifListesi.appendChild(kart);
     }
 
-    sonucSayisi.textContent =
-        liste.length + " tarif bulundu";
-
+    sonucSayisi.textContent = liste.length + " tarif bulundu";
     if (liste.length === 0) {
-
-        tarifListesi.textContent =
-            "aradığın kriterlere uygun tarif bulunamadı.";
+        tarifListesi.textContent = "aradığın kriterlere uygun tarif bulunamadı.";
     }
-
-    favoriButonlariniGuncelle();
 }
 
+function secenekEkle(secim, deger, ad) {
+    const secenek = document.createElement("option");
+    secenek.value = deger;
+    secenek.textContent = ad;
+    secim.appendChild(secenek);
+}
 
+// Kategori ve beslenme seçenekleri veritabanından gelir.
+async function filtreSecenekleriniYukle() {
+    const cevap = await fetch("/api/tarifler/filtre-secenekleri");
+    if (!cevap.ok) throw new Error("Filtre seçenekleri alınamadı.");
+    const sonuc = await cevap.json();
 
-// KATEGORİYE GÖRE MUTFAKLARI GÜNCELLEME
+    kategori.textContent = "";
+    secenekEkle(kategori, "tumu", "tümü");
+    for (const kayit of sonuc.kategoriler) {
+        secenekEkle(kategori, kayit.kategori_id, kayit.kategori_adi);
+    }
 
+    beslenme.textContent = "";
+    secenekEkle(beslenme, "tumu", "tümü");
+    for (const kayit of sonuc.beslenme_turleri) {
+        secenekEkle(beslenme, kayit.ad, kayit.ad);
+    }
+}
+
+// Seçilen kategorinin gerçek tariflerinden mutfak seçeneklerini oluştur.
 function mutfaklariGuncelle() {
-
-    let secilenKategori = kategori.value;
-
-    let mevcutMutfaklar = [];
-
-    for (let i = 0; i < tarifler.length; i++) {
-
-        let tarif = tarifler[i];
-
-        if (secilenKategori === "tumu" ||
-            tarif.kategori === secilenKategori) {
-
-            if (!mevcutMutfaklar.includes(tarif.mutfak)) {
-
-                mevcutMutfaklar.push(tarif.mutfak);
-            }
+    mutfak.textContent = "";
+    secenekEkle(mutfak, "tumu", "tümü");
+    const mevcutMutfaklar = [];
+    for (const tarif of tarifler) {
+        if (tarif.mutfak && !mevcutMutfaklar.includes(tarif.mutfak)) {
+            mevcutMutfaklar.push(tarif.mutfak);
+            secenekEkle(mutfak, tarif.mutfak, tarif.mutfak);
         }
     }
-
-    mutfak.innerHTML =
-        '<option value="tumu">tümü</option>';
-
-    for (let i = 0; i < mevcutMutfaklar.length; i++) {
-
-        mutfak.innerHTML += `
-            <option value="${mevcutMutfaklar[i]}">
-                ${mevcutMutfaklar[i]}
-            </option>
-        `;
-    }
+    mutfak.value = "tumu";
 }
 
+// Kategori seçilirse Flask, kategoriye_gore_tarifler SQL fonksiyonunu çağırır.
+async function tarifleriYukle() {
+    yukleniyor = true;
+    yuklemeHatasi = false;
+    kategori.disabled = true;
+    temizle.disabled = true;
+    mutfak.disabled = true;
+    tarifListesi.textContent = "tarifler yükleniyor...";
+    sonucSayisi.textContent = "";
 
-// ARAMA VE FİLTRELEME
+    let adres = "/api/tarifler";
+    if (kategori.value !== "tumu") {
+        adres += "/kategori/" + kategori.value;
+    }
 
+    try {
+        const cevap = await fetch(adres);
+        if (!cevap.ok) throw new Error("Tarifler alınamadı.");
+        const sonuc = await cevap.json();
+        tarifler = sonuc.tarifler;
+        mutfaklariGuncelle();
+    } catch (hata) {
+        tarifler = [];
+        mutfaklariGuncelle();
+        yuklemeHatasi = true;
+        tarifListesi.textContent = "tarifler yüklenemedi. tekrar deneyiniz.";
+    } finally {
+        yukleniyor = false;
+        kategori.disabled = false;
+        temizle.disabled = false;
+        mutfak.disabled = false;
+    }
+    tarifleriFiltrele();
+}
+
+// Arama, mutfak ve beslenme filtreleri gelen gerçek kayıtlar üzerinde çalışır.
 function tarifleriFiltrele() {
-
-    let arananKelime =
-        arama.value.trim().toLocaleLowerCase("tr");
-
-    let secilenKategori = kategori.value;
-    let secilenMutfak = mutfak.value;
-    let secilenBeslenme = beslenme.value;
-
-    let filtrelenenTarifler = [];
-
-    for (let i = 0; i < tarifler.length; i++) {
-
-        let tarif = tarifler[i];
-
-        let aramaUygun =
-            tarif.ad.toLocaleLowerCase("tr")
-            .includes(arananKelime);
-
-        let kategoriUygun =
-            secilenKategori === "tumu" ||
-            tarif.kategori === secilenKategori;
-
-        let mutfakUygun =
-            secilenMutfak === "tumu" ||
-            tarif.mutfak === secilenMutfak;
-
-        let beslenmeUygun =
-            secilenBeslenme === "tumu" ||
-            tarif.beslenme === secilenBeslenme ||
-            (secilenBeslenme === "vejetaryen" &&
-             tarif.beslenme === "vegan");
-
-        if (aramaUygun &&
-            kategoriUygun &&
-            mutfakUygun &&
-            beslenmeUygun) {
-
-            filtrelenenTarifler.push(tarif);
+    if (yukleniyor || yuklemeHatasi) return;
+    const kelime = arama.value.trim().toLocaleLowerCase("tr");
+    const filtrelenen = [];
+    for (const tarif of tarifler) {
+        const aramaUygun = tarif.tarif_adi.toLocaleLowerCase("tr").includes(kelime);
+        const mutfakUygun = mutfak.value === "tumu" || tarif.mutfak === mutfak.value;
+        const beslenmeUygun = beslenme.value === "tumu" || beslenmeEtiketleri(tarif).includes(beslenme.value);
+        if (aramaUygun && mutfakUygun && beslenmeUygun) {
+            filtrelenen.push(tarif);
         }
     }
-
-    tarifleriGoster(filtrelenenTarifler);
+    tarifleriGoster(filtrelenen);
 }
-
-
-// FİLTRELERİ TEMİZLEME
 
 function filtreleriTemizle() {
-
     arama.value = "";
-
     kategori.value = "tumu";
-
     beslenme.value = "tumu";
-
-    mutfaklariGuncelle();
-
-    mutfak.value = "tumu";
-
-    tarifleriGoster(tarifler);
+    tarifleriYukle();
 }
-
-
-// OLAY DİNLEYİCİLERİ
-
-arama.addEventListener(
-    "input", tarifleriFiltrele
-);
-
-kategori.addEventListener("change", function() {
-
-    mutfaklariGuncelle();
-
-    tarifleriFiltrele();
-
-});
-
-mutfak.addEventListener(
-    "change", tarifleriFiltrele
-);
-
-beslenme.addEventListener(
-    "change", tarifleriFiltrele
-);
-
-temizle.addEventListener(
-    "click", filtreleriTemizle
-);
-
-
-// BAĞLANTIDAN GELEN FİLTRELER
-
-const parametreler = new URLSearchParams(
-    window.location.search
-);
-
-
-// BESLENME SAYFASINDAN GELEN FİLTRE
-
-const gelenBeslenme = parametreler.get("beslenme");
-
-if (gelenBeslenme === "vegan" ||
-    gelenBeslenme === "vejetaryen") {
-
-    beslenme.value = gelenBeslenme;
-}
-
-
-// GÜNÜN MENÜSÜNDEN GELEN ARAMA
-
-const gelenArama = parametreler.get("arama");
-
-if (gelenArama !== null) {
-
-    arama.value = gelenArama;
-}
-
 
 // SAYFA İLK AÇILDIĞINDA
+async function sayfayiBaslat() {
+    kategori.disabled = true;
+    mutfak.disabled = true;
+    beslenme.disabled = true;
+    temizle.disabled = true;
+    yukleniyor = true;
+    try {
+        await filtreSecenekleriniYukle();
+        const parametreler = new URLSearchParams(window.location.search);
+        const gelenBeslenme = parametreler.get("beslenme");
+        if (gelenBeslenme && Array.from(beslenme.options).some(s => s.value === gelenBeslenme)) {
+            beslenme.value = gelenBeslenme;
+        }
+        arama.value = parametreler.get("arama") || "";
+        beslenme.disabled = false;
+        await tarifleriYukle();
+    } catch (hata) {
+        yukleniyor = false;
+        yuklemeHatasi = true;
+        tarifListesi.textContent = "filtre seçenekleri yüklenemedi. sayfayı yenileyiniz.";
+    }
+}
 
-mutfaklariGuncelle();
+arama.addEventListener("input", tarifleriFiltrele);
+kategori.addEventListener("change", tarifleriYukle);
+mutfak.addEventListener("change", tarifleriFiltrele);
+beslenme.addEventListener("change", tarifleriFiltrele);
+temizle.addEventListener("click", filtreleriTemizle);
+sayfayiBaslat();
 
-tarifleriFiltrele();
+// Sayfa açıldığında ve tarayıcı geçmişinden dönüldüğünde favorileri yenile.
+favorileriYukle();
+window.addEventListener("pageshow", function (event) {
+    if (event.persisted) favorileriYukle();
+});

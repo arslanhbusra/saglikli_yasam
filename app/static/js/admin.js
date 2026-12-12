@@ -1,68 +1,50 @@
 
-// BAŞLANGIÇ VERİLERİ
+// Tarifler yalnızca PostgreSQL üzerinden yüklenir.
+let veriler = { tarif: [] };
+let tariflerYuklendi = false;
 
-const baslangicVerileri = {
+// TARIFLERI VERITABANINDAN ALMA
 
-    tarif: [
-        { id: 1, ad: "mercimek çorbası", kategori: "çorba", mutfak: "türk", beslenme: "vegan" },
-        { id: 2, ad: "akdeniz salatası", kategori: "salata", mutfak: "akdeniz", beslenme: "vejetaryen" },
-        { id: 3, ad: "meyveli yulaf", kategori: "kahvaltı", mutfak: "dünya", beslenme: "vejetaryen" },
-        { id: 4, ad: "sebzeli makarna", kategori: "ana yemek", mutfak: "italyan", beslenme: "vejetaryen" },
-        { id: 5, ad: "nohut salatası", kategori: "salata", mutfak: "akdeniz", beslenme: "vegan" },
-        { id: 6, ad: "muzlu pankek", kategori: "kahvaltı", mutfak: "dünya", beslenme: "vejetaryen" }
-    ],
-
-    spor: [
-        { id: 1, ad: "yürüyüş", tur: "kardiyo", kas: "bacak, kalça" },
-        { id: 2, ad: "bisiklet", tur: "kardiyo", kas: "bacak, kalça" },
-        { id: 3, ad: "squat", tur: "kuvvet", kas: "bacak, kalça" },
-        { id: 4, ad: "şınav", tur: "kuvvet", kas: "göğüs, kol, omuz" },
-        { id: 5, ad: "plank", tur: "kuvvet", kas: "karın, omuz" },
-        { id: 6, ad: "yoga", tur: "esneklik ve denge", kas: "sırt, karın, bacak" },
-        { id: 7, ad: "pilates", tur: "esneklik ve denge", kas: "karın, sırt" },
-        { id: 8, ad: "yüzme", tur: "kardiyo", kas: "kol, omuz, sırt, bacak" }
-    ],
-
-    blog: [
-        { id: 1, ad: "günlük yaşamda dengeli beslenme", kategori: "beslenme", yazar: "bebu editörleri" },
-        { id: 2, ad: "hareketi hayatına dahil et", kategori: "spor", yazar: "bebu editörleri" },
-        { id: 3, ad: "uyku ve dinlenmenin önemi", kategori: "yaşam", yazar: "bebu editörleri" },
-        { id: 4, ad: "mutfakta mevsimsel lezzetler", kategori: "beslenme", yazar: "bebu editörleri" }
-    ],
-
-    menu: []
-};
-
-
-// VERİLERİ TARAYICIDAN ALMA
-
-let kayitliVeriler =
-    localStorage.getItem("bebu_admin_verileri");
-
-let veriler;
-
-if (kayitliVeriler === null) {
-
-    veriler = baslangicVerileri;
-
-} else {
+async function tarifleriYukle() {
 
     try {
-        veriler = JSON.parse(kayitliVeriler);
+        const cevap = await fetch("/api/tarifler");
+
+        if (!cevap.ok) {
+            throw new Error("Tarifler alinamadi.");
+        }
+
+        const sonuc = await cevap.json();
+
+        veriler.tarif = [];
+
+        for (let tarif of sonuc.tarifler) {
+            veriler.tarif.push({
+                id: tarif.tarif_id,
+                ad: tarif.tarif_adi,
+                kategori: tarif.kategori || "-",
+                mutfak: tarif.mutfak || "-",
+                beslenme: tarif.beslenme_turleri.join(", ")
+            });
+        }
+
+        tariflerYuklendi = true;
+        sayilariGuncelle();
+
+        if (aktifPanel === "tarif") {
+            kayitlariGoster();
+        }
+
     } catch (hata) {
-        veriler = baslangicVerileri;
+        tariflerYuklendi = false;
+        veriler.tarif = [];
+        document.getElementById("tarif-sayisi").textContent = "-";
+
+        if (aktifPanel === "tarif") {
+            kayitlariGoster();
+            islemMesaji.textContent = "Tarifler veritabanindan alinamadi.";
+        }
     }
-}
-
-
-// VERİLERİ KAYDETME
-
-function verileriKaydet() {
-
-    localStorage.setItem(
-        "bebu_admin_verileri",
-        JSON.stringify(veriler)
-    );
 }
 
 
@@ -84,37 +66,11 @@ const panelBasliklari = {
 const formTanimlari = {
 
     tarif: [
-        { alan: "ad", etiket: "tarif adı", tip: "text" },
-        { alan: "kategori", etiket: "yemek kategorisi", tip: "text" },
-        { alan: "mutfak", etiket: "mutfak", tip: "text" },
-        { alan: "beslenme", etiket: "beslenme türü", tip: "text" },
-        { alan: "aciklama", etiket: "açıklama", tip: "textarea" },
-        { alan: "malzemeler", etiket: "malzemeler", tip: "textarea" },
-        { alan: "hazirlanis", etiket: "hazırlanışı", tip: "textarea" }
-    ],
-
-    spor: [
-        { alan: "ad", etiket: "egzersiz adı", tip: "text" },
-        { alan: "tur", etiket: "spor türü", tip: "text" },
-        { alan: "kas", etiket: "kas grupları", tip: "text" },
-        { alan: "ekipman", etiket: "ekipman", tip: "text" },
-        { alan: "aciklama", etiket: "açıklama", tip: "textarea" }
-    ],
-
-    blog: [
-        { alan: "ad", etiket: "blog başlığı", tip: "text" },
-        { alan: "kategori", etiket: "kategori", tip: "text" },
-        { alan: "yazar", etiket: "örnek yazar adı", tip: "text" },
-        { alan: "tarih", etiket: "yayın tarihi", tip: "date" },
-        { alan: "icerik", etiket: "blog içeriği", tip: "textarea" }
-    ],
-
-    menu: [
-        { alan: "tarih", etiket: "menü tarihi", tip: "date" },
-        { alan: "kahvalti", etiket: "kahvaltı", tip: "tarif" },
-        { alan: "ogle", etiket: "öğle yemeği", tip: "tarif" },
-        { alan: "aksam", etiket: "akşam yemeği", tip: "tarif" },
-        { alan: "ara", etiket: "ara öğün", tip: "tarif" }
+        { alan: "tarif_adi", etiket: "tarif adı", tip: "text" },
+        { alan: "kategori_id", etiket: "yemek kategorisi", tip: "kategori" },
+        { alan: "mutfak_id", etiket: "mutfak", tip: "mutfak" },
+        { alan: "yapilis", etiket: "hazırlanışı", tip: "textarea" },
+        { alan: "gorsel_url", etiket: "görsel adresi", tip: "url" }
     ]
 };
 
@@ -179,16 +135,8 @@ let duzenlenenId = null;
 function sayilariGuncelle() {
 
     document.getElementById("tarif-sayisi").textContent =
-        veriler.tarif.length;
+        tariflerYuklendi ? veriler.tarif.length : "-";
 
-    document.getElementById("spor-sayisi").textContent =
-        veriler.spor.length;
-
-    document.getElementById("blog-sayisi").textContent =
-        veriler.blog.length;
-
-    document.getElementById("menu-sayisi").textContent =
-        veriler.menu.length;
 }
 
 
@@ -197,6 +145,9 @@ function sayilariGuncelle() {
 function panelAc(panel) {
 
     aktifPanel = panel;
+
+    // Tarif ekleme artik gercek API ile yapiliyor.
+    yeniKayit.disabled = false;
 
     panelBaslik.textContent =
         panelBasliklari[panel] + ".";
@@ -227,8 +178,7 @@ function panelAc(panel) {
         genelPanel.classList.remove("hidden");
         sayilariGuncelle();
 
-    } else if (panel === "kullanici" ||
-               panel === "yorum") {
+    } else if (panel !== "tarif") {
 
         bekleyenPanel.classList.remove("hidden");
 
@@ -241,29 +191,17 @@ function panelAc(panel) {
 
         kayitlariGoster();
     }
+
+    if (panel === "genel" || panel === "tarif") {
+        tarifleriYukle();
+    }
 }
 
 
 // TABLODA GÖSTERİLECEK BİLGİ
 
 function kayitBilgisi(kayit) {
-
-    if (aktifPanel === "tarif") {
-
-        return kayit.kategori + " · " + kayit.mutfak;
-
-    } else if (aktifPanel === "spor") {
-
-        return kayit.tur;
-
-    } else if (aktifPanel === "blog") {
-
-        return kayit.kategori + " · " + kayit.yazar;
-
-    } else {
-
-        return kayit.tarih;
-    }
+    return kayit.kategori + " · " + kayit.mutfak;
 }
 
 
@@ -282,6 +220,8 @@ function hucreEkle(satir, metin) {
 // KAYITLARI EKRANDA GÖSTERME
 
 function kayitlariGoster() {
+
+    if (aktifPanel !== "tarif") return;
 
     kayitListesi.innerHTML = "";
 
@@ -342,7 +282,7 @@ function kayitlariGoster() {
 
         silButonu.addEventListener("click", function() {
 
-            kayitSil(kayit.id);
+            kayitSil(kayit.id, silButonu);
         });
 
         islemler.appendChild(duzenleButonu);
@@ -392,49 +332,66 @@ function kayitBul(id) {
 }
 
 
-// TARİF SEÇİM KUTUSU OLUŞTURMA
-
-function tarifSecimiOlustur() {
-
-    let secim = document.createElement("select");
-
-    let bosSecenek =
-        document.createElement("option");
-
-    bosSecenek.value = "";
-    bosSecenek.textContent = "tarif seç";
-
-    secim.appendChild(bosSecenek);
-
-    for (let i = 0; i < veriler.tarif.length; i++) {
-
-        let tarif = veriler.tarif[i];
-
-        let secenek =
-            document.createElement("option");
-
-        secenek.value = tarif.id;
-
-        secenek.textContent = tarif.ad;
-
-        secim.appendChild(secenek);
-    }
-
-    return secim;
-}
-
-
 // EKLEME VE DÜZENLEME FORMUNU AÇMA
 
-function formuAc(id) {
+async function formuAc(id) {
+
+    if (aktifPanel !== "tarif") return;
+
+    let secenekler = null;
+    let kayit = null;
+
+    if (aktifPanel === "tarif") {
+
+        if (yeniKayit.disabled || kayitForm.querySelector('button[type="submit"]').disabled) return;
+
+        yeniKayit.disabled = true;
+        formuKapat();
+        islemMesaji.textContent = "Seçenekler yükleniyor...";
+
+        try {
+            const cevap = await fetch("/api/tarifler/filtre-secenekleri");
+            if (!cevap.ok) throw new Error("Seçenekler alınamadı.");
+            secenekler = await cevap.json();
+
+            if (id !== null) {
+                const detayCevap = await fetch("/api/tarifler/" + id);
+                if (!detayCevap.ok) throw new Error("Tarif bilgileri alınamadı.");
+                const detay = await detayCevap.json();
+
+                // Detay API'sindeki adlardan gercek kategori ve mutfak ID'lerini bul.
+                const kategori = secenekler.kategoriler.find(k => k.kategori_adi === detay.kategori);
+                const mutfak = secenekler.mutfaklar.find(m => m.ad === detay.mutfak);
+
+                if (!kategori || (detay.mutfak && !mutfak)) {
+                    throw new Error("Tarifin kategori veya mutfak bilgisi eşleştirilemedi.");
+                }
+
+                kayit = {
+                    tarif_adi: detay.tarif_adi,
+                    kategori_id: kategori.kategori_id,
+                    mutfak_id: mutfak ? mutfak.mutfak_id : "",
+                    yapilis: detay.yapilis,
+                    gorsel_url: detay.gorsel_url || ""
+                };
+            }
+        } catch (hata) {
+            if (aktifPanel === "tarif") {
+                islemMesaji.textContent = hata.message;
+            }
+            return;
+        } finally {
+            yeniKayit.disabled = false;
+        }
+
+        if (aktifPanel !== "tarif") return;
+    }
 
     duzenlenenId = id;
 
     islemMesaji.textContent = "";
 
     formAlanlari.innerHTML = "";
-
-    let kayit = null;
 
     if (id === null) {
 
@@ -444,7 +401,6 @@ function formuAc(id) {
 
         formBaslik.textContent = "kaydı düzenle";
 
-        kayit = kayitBul(id);
     }
 
     let alanlar = formTanimlari[aktifPanel];
@@ -469,9 +425,26 @@ function formuAc(id) {
 
             input = document.createElement("textarea");
 
-        } else if (bilgi.tip === "tarif") {
+        } else if (bilgi.tip === "kategori" || bilgi.tip === "mutfak") {
 
-            input = tarifSecimiOlustur();
+            input = document.createElement("select");
+            let bosSecenek = document.createElement("option");
+            bosSecenek.value = "";
+            bosSecenek.textContent = bilgi.tip === "kategori"
+                ? "kategori seç" : "mutfak seç (isteğe bağlı)";
+            input.appendChild(bosSecenek);
+
+            let liste = bilgi.tip === "kategori"
+                ? secenekler.kategoriler : secenekler.mutfaklar;
+
+            for (let kayit of liste) {
+                let secenek = document.createElement("option");
+                secenek.value = bilgi.tip === "kategori"
+                    ? kayit.kategori_id : kayit.mutfak_id;
+                secenek.textContent = bilgi.tip === "kategori"
+                    ? kayit.kategori_adi : kayit.ad;
+                input.appendChild(secenek);
+            }
 
         } else {
 
@@ -487,11 +460,9 @@ function formuAc(id) {
         // Temel alanlar zorunludur.
 
         input.required =
-            bilgi.alan === "ad" ||
-            bilgi.alan === "tarih" ||
-            bilgi.alan === "kategori" ||
-            bilgi.alan === "mutfak" ||
-            bilgi.alan === "tur";
+            bilgi.alan === "tarif_adi" ||
+            bilgi.alan === "kategori_id" ||
+            bilgi.alan === "yapilis";
 
         // Düzenleme sırasında eski değerleri göster.
 
@@ -523,31 +494,64 @@ function formuKapat() {
 }
 
 
-// YENİ ID OLUŞTURMA
+// POSTGRESQL'E TARIF EKLEME VE GUNCELLEME
 
-function yeniIdOlustur() {
+async function tarifiKaydet(yeniVeri) {
 
-    let anahtar = "bebu_son_id_" + aktifPanel;
+    const kaydetButonu = kayitForm.querySelector('button[type="submit"]');
+    if (kaydetButonu.disabled) return;
 
-    let sonId = Number(
-        localStorage.getItem(anahtar)
-    ) || 0;
+    const id = duzenlenenId;
+    const adres = id === null ? "/api/admin/tarifler" : "/api/admin/tarifler/" + id;
+    const metot = id === null ? "POST" : "PUT";
+    kaydetButonu.disabled = true;
+    islemMesaji.textContent = "Tarif kaydediliyor...";
 
-    let liste = veriler[aktifPanel];
-
-    for (let i = 0; i < liste.length; i++) {
-
-        if (liste[i].id > sonId) {
-
-            sonId = liste[i].id;
+    try {
+        const oturum = await fetch("/api/oturum");
+        if (!oturum.ok) {
+            islemMesaji.textContent = "Oturum doğrulanamadı. Tekrar giriş yapınız.";
+            return;
         }
+        const kullanici = await oturum.json();
+        if (kullanici.kullanici_turu !== "yonetici" || !kullanici.csrf_token) {
+            islemMesaji.textContent = "Yönetici oturumu doğrulanamadı.";
+            return;
+        }
+
+        const cevap = await fetch(adres, {
+            method: metot,
+            headers: {
+                "Content-Type": "application/json",
+                "X-CSRF-Token": kullanici.csrf_token
+            },
+            body: JSON.stringify({
+                tarif_adi: yeniVeri.tarif_adi,
+                kategori_id: Number(yeniVeri.kategori_id),
+                mutfak_id: yeniVeri.mutfak_id === "" ? null : Number(yeniVeri.mutfak_id),
+                yapilis: yeniVeri.yapilis,
+                gorsel_url: yeniVeri.gorsel_url || null
+            })
+        });
+        const sonuc = await cevap.json();
+
+        if (!cevap.ok) {
+            islemMesaji.textContent = sonuc.mesaj || "Tarif kaydedilemedi.";
+            return;
+        }
+
+        if (aktifPanel === "tarif") {
+            formuKapat();
+            kayitArama.value = "";
+            islemMesaji.textContent = sonuc.mesaj;
+        }
+        await tarifleriYukle();
+
+    } catch (hata) {
+        islemMesaji.textContent = "Sunucuya bağlanılamadı. Listeyi kontrol ediniz.";
+    } finally {
+        kaydetButonu.disabled = false;
     }
-
-    let yeniId = sonId + 1;
-
-    localStorage.setItem(anahtar, yeniId);
-
-    return yeniId;
 }
 
 
@@ -556,6 +560,8 @@ function yeniIdOlustur() {
 function kaydiKaydet(event) {
 
     event.preventDefault();
+
+    if (aktifPanel !== "tarif") return;
 
     let yeniVeri = {};
 
@@ -579,122 +585,73 @@ function kaydiKaydet(event) {
             return;
         }
 
-        if (bilgi.tip === "tarif") {
-
-            yeniVeri[bilgi.alan] =
-                deger === "" ? null : Number(deger);
-
-        } else {
-
-            yeniVeri[bilgi.alan] = deger;
-        }
+        yeniVeri[bilgi.alan] = deger;
     }
 
-    // Günlük menüye özel kontroller
+    tarifiKaydet(yeniVeri);
+}
 
-    if (aktifPanel === "menu") {
 
-        yeniVeri.ad = yeniVeri.tarih + " menüsü";
+// POSTGRESQL'DEN TARIF SILME
 
-        if (yeniVeri.kahvalti === null &&
-            yeniVeri.ogle === null &&
-            yeniVeri.aksam === null &&
-            yeniVeri.ara === null) {
+async function tarifiSil(id, buton) {
 
-            islemMesaji.textContent =
-                "en az bir tarif seçmelisin.";
+    if (buton.disabled) return;
+    buton.disabled = true;
+    islemMesaji.textContent = "Tarif siliniyor...";
 
+    try {
+        const oturum = await fetch("/api/oturum");
+        if (!oturum.ok) {
+            islemMesaji.textContent = "Oturum doğrulanamadı. Tekrar giriş yapınız.";
             return;
         }
 
-        for (let i = 0; i < veriler.menu.length; i++) {
-
-            let menu = veriler.menu[i];
-
-            if (menu.tarih === yeniVeri.tarih &&
-                menu.id !== duzenlenenId) {
-
-                islemMesaji.textContent =
-                    "bu tarih için zaten bir menü bulunuyor.";
-
-                return;
-            }
-        }
-    }
-
-    // Yeni kayıt ekleme
-
-    if (duzenlenenId === null) {
-
-        yeniVeri.id = yeniIdOlustur();
-
-        veriler[aktifPanel].push(yeniVeri);
-
-        islemMesaji.textContent =
-            "örnek kayıt başarıyla eklendi.";
-
-    } else {
-
-        // Mevcut kaydı güncelleme
-
-        yeniVeri.id = duzenlenenId;
-
-        let liste = veriler[aktifPanel];
-
-        for (let i = 0; i < liste.length; i++) {
-
-            if (liste[i].id === duzenlenenId) {
-
-                liste[i] = yeniVeri;
-
-                break;
-            }
+        const kullanici = await oturum.json();
+        if (kullanici.kullanici_turu !== "yonetici" || !kullanici.csrf_token) {
+            islemMesaji.textContent = "Yönetici oturumu doğrulanamadı.";
+            return;
         }
 
-        islemMesaji.textContent =
-            "örnek kayıt başarıyla güncellendi.";
+        const cevap = await fetch("/api/admin/tarifler/" + id, {
+            method: "DELETE",
+            headers: {
+                "X-CSRF-Token": kullanici.csrf_token
+            }
+        });
+        const sonuc = await cevap.json();
+
+        if (!cevap.ok) {
+            islemMesaji.textContent = sonuc.mesaj || "Tarif silinemedi.";
+            return;
+        }
+
+        if (aktifPanel === "tarif") {
+            formuKapat();
+            kayitArama.value = "";
+            islemMesaji.textContent = sonuc.mesaj;
+        }
+        await tarifleriYukle();
+
+    } catch (hata) {
+        islemMesaji.textContent = "Sunucuya bağlanılamadı. Listeyi kontrol ediniz.";
+    } finally {
+        buton.disabled = false;
     }
-
-    verileriKaydet();
-
-    formuKapat();
-
-    kayitlariGoster();
-
-    sayilariGuncelle();
 }
 
 
 // KAYIT SİLME
 
-function kayitSil(id) {
+function kayitSil(id, buton) {
+
+    if (aktifPanel !== "tarif") return;
 
     let kayit = kayitBul(id);
 
     if (kayit === null) {
 
         return;
-    }
-
-    // Bir menüde kullanılan tarif doğrudan silinemez.
-
-    if (aktifPanel === "tarif") {
-
-        for (let i = 0; i < veriler.menu.length; i++) {
-
-            let menu = veriler.menu[i];
-
-            if (menu.kahvalti === id ||
-                menu.ogle === id ||
-                menu.aksam === id ||
-                menu.ara === id) {
-
-                islemMesaji.textContent =
-                    "bu tarif bir günlük menüde kullanılıyor. önce ilgili menüyü düzenle.";
-
-                return;
-            }
-        }
     }
 
     let onay = confirm(
@@ -706,28 +663,8 @@ function kayitSil(id) {
         return;
     }
 
-    let liste = veriler[aktifPanel];
-
-    for (let i = 0; i < liste.length; i++) {
-
-        if (liste[i].id === id) {
-
-            liste.splice(i, 1);
-
-            break;
-        }
-    }
-
-    verileriKaydet();
-
-    formuKapat();
-
-    kayitlariGoster();
-
-    sayilariGuncelle();
-
-    islemMesaji.textContent =
-        "örnek kayıt başarıyla silindi.";
+    // Menü ilişkisi kontrolü Flask API'sinde yapılır.
+    tarifiSil(id, buton);
 }
 
 
