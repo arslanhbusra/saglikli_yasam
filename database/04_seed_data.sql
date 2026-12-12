@@ -269,4 +269,11 @@ SELECT b.blog_id, k.kullanici_id, 'Muzlu Yulaf Kasesi tarifini favorilerime ekle
 FROM public.blog b CROSS JOIN public.kullanici k
 WHERE b.baslik = 'Günün menüsü' AND k.email = 'uye@example.invalid';
 
+-- Egzersiz ve ekipman ilişkileri
+INSERT INTO public.egzersiz_ekipman (egzersiz_id, ekipman_id)
+VALUES
+    (16, 4), -- Plank - Mat
+    (17, 4), -- Yoga - Mat
+    (18, 4); -- Pilates - Mat
+
 COMMIT;
