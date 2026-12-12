@@ -1,0 +1,262 @@
+[
+    {
+        "kaynak": "bebu_web",
+        "kaynak_id": 1,
+        "tarif_adi": "mercimek çorbası",
+        "kategori": "çorba",
+        "mutfak": "türk",
+        "beslenme_turleri": [
+            "vegan",
+            "vejetaryen"
+        ],
+        "aciklama": "geleneksel ve lezzetli bir çorba.",
+        "emoji": "🥣",
+        "renk": "card-yellow",
+        "yapilis": "mercimekleri yıka.\nsoğanı ve havucu doğra.\nsebzeleri zeytinyağında hafifçe kavur.\nmercimekleri ve suyu ekle.\nmercimekler yumuşayana kadar pişir.\nblender ile pürüzsüz hale getir.",
+        "gorsel_url": null,
+        "malzemeler": [
+            {
+                "ad": "kırmızı mercimek",
+                "miktar": 1,
+                "birim": "su bardağı"
+            },
+            {
+                "ad": "soğan",
+                "miktar": 1,
+                "birim": "adet"
+            },
+            {
+                "ad": "havuç",
+                "miktar": 1,
+                "birim": "adet"
+            },
+            {
+                "ad": "zeytinyağı",
+                "miktar": 1,
+                "birim": "yemek kaşığı"
+            },
+            {
+                "ad": "su",
+                "miktar": 5,
+                "birim": "su bardağı"
+            }
+        ],
+        "kontrol_durumu": "inceleme_gerekli"
+    },
+    {
+        "kaynak": "bebu_web",
+        "kaynak_id": 2,
+        "tarif_adi": "akdeniz salatası",
+        "kategori": "salata",
+        "mutfak": "akdeniz",
+        "beslenme_turleri": [
+            "vejetaryen"
+        ],
+        "aciklama": "taze sebzeler ve zeytinyağı.",
+        "emoji": "🥗",
+        "renk": "card-green",
+        "yapilis": "sebzeleri yıka ve doğra.\ndoğranmış sebzeleri bir kaseye al.\nbeyaz peyniri ekle.\nzeytinyağı ve limon suyu ile karıştır.",
+        "gorsel_url": null,
+        "malzemeler": [
+            {
+                "ad": "domates",
+                "miktar": 2,
+                "birim": "adet"
+            },
+            {
+                "ad": "salatalık",
+                "miktar": 1,
+                "birim": "adet"
+            },
+            {
+                "ad": "beyaz peynir",
+                "miktar": 100,
+                "birim": "gram"
+            },
+            {
+                "ad": "zeytinyağı",
+                "miktar": 1,
+                "birim": "yemek kaşığı"
+            },
+            {
+                "ad": "limon",
+                "miktar": 0.5,
+                "birim": "adet"
+            }
+        ],
+        "kontrol_durumu": "inceleme_gerekli"
+    },
+    {
+        "kaynak": "bebu_web",
+        "kaynak_id": 3,
+        "tarif_adi": "meyveli yulaf",
+        "kategori": "kahvaltı",
+        "mutfak": "dünya",
+        "beslenme_turleri": [
+            "vejetaryen"
+        ],
+        "aciklama": "meyveler, süt ve yulaf.",
+        "emoji": "🍓",
+        "renk": "card-beige",
+        "yapilis": "sütü ve yulafı bir tencereye al.\nkarıştırarak yulaf yumuşayana kadar pişir.\nhazırladığın karışımı bir kaseye al.\nmuz ve çilekleri doğrayıp üzerine ekle.",
+        "gorsel_url": null,
+        "malzemeler": [
+            {
+                "ad": "yulaf",
+                "miktar": 4,
+                "birim": "yemek kaşığı"
+            },
+            {
+                "ad": "süt",
+                "miktar": 1,
+                "birim": "su bardağı"
+            },
+            {
+                "ad": "muz",
+                "miktar": 1,
+                "birim": "adet"
+            },
+            {
+                "ad": "çilek",
+                "miktar": 5,
+                "birim": "adet"
+            }
+        ],
+        "kontrol_durumu": "inceleme_gerekli"
+    },
+    {
+        "kaynak": "bebu_web",
+        "kaynak_id": 4,
+        "tarif_adi": "sebzeli makarna",
+        "kategori": "ana yemek",
+        "mutfak": "italyan",
+        "beslenme_turleri": [
+            "vejetaryen"
+        ],
+        "aciklama": "renkli sebzelerle hazırlanan makarna.",
+        "emoji": "🍝",
+        "renk": "card-blue",
+        "yapilis": "makarnayı paketindeki talimata göre haşla.\nsebzeleri yıka ve doğra.\nsebzeleri zeytinyağında yumuşayana kadar pişir.\nhaşlanan makarnayı sebzelerle karıştır.\nüzerine vejetaryen peyniri ekle.",
+        "gorsel_url": null,
+        "malzemeler": [
+            {
+                "ad": "makarna",
+                "miktar": 250,
+                "birim": "gram"
+            },
+            {
+                "ad": "kabak",
+                "miktar": 1,
+                "birim": "adet"
+            },
+            {
+                "ad": "kırmızı biber",
+                "miktar": 1,
+                "birim": "adet"
+            },
+            {
+                "ad": "domates",
+                "miktar": 2,
+                "birim": "adet"
+            },
+            {
+                "ad": "zeytinyağı",
+                "miktar": 2,
+                "birim": "yemek kaşığı"
+            },
+            {
+                "ad": "vejetaryen peynir",
+                "miktar": 50,
+                "birim": "gram"
+            }
+        ],
+        "kontrol_durumu": "inceleme_gerekli"
+    },
+    {
+        "kaynak": "bebu_web",
+        "kaynak_id": 5,
+        "tarif_adi": "nohut salatası",
+        "kategori": "salata",
+        "mutfak": "akdeniz",
+        "beslenme_turleri": [
+            "vegan",
+            "vejetaryen"
+        ],
+        "aciklama": "nohut ve taze yeşillikler.",
+        "emoji": "🌿",
+        "renk": "card-eucalyptus",
+        "yapilis": "haşlanmış nohutları bir kaseye al.\nsebzeleri ve maydanozu yıka.\nsebzeleri doğrayıp nohutlara ekle.\nzeytinyağı ve limon suyu ile karıştır.",
+        "gorsel_url": null,
+        "malzemeler": [
+            {
+                "ad": "haşlanmış nohut",
+                "miktar": 1,
+                "birim": "su bardağı"
+            },
+            {
+                "ad": "domates",
+                "miktar": 1,
+                "birim": "adet"
+            },
+            {
+                "ad": "salatalık",
+                "miktar": 1,
+                "birim": "adet"
+            },
+            {
+                "ad": "maydanoz",
+                "miktar": 0.5,
+                "birim": "demet"
+            },
+            {
+                "ad": "zeytinyağı",
+                "miktar": 1,
+                "birim": "yemek kaşığı"
+            },
+            {
+                "ad": "limon",
+                "miktar": 0.5,
+                "birim": "adet"
+            }
+        ],
+        "kontrol_durumu": "inceleme_gerekli"
+    },
+    {
+        "kaynak": "bebu_web",
+        "kaynak_id": 6,
+        "tarif_adi": "muzlu pankek",
+        "kategori": "kahvaltı",
+        "mutfak": "dünya",
+        "beslenme_turleri": [
+            "vejetaryen"
+        ],
+        "aciklama": "muzlu, yumuşak pankekler.",
+        "emoji": "🥞",
+        "renk": "card-yellow",
+        "yapilis": "muzu bir kase içerisinde ez.\nyumurta ve sütü ekleyip karıştır.\nunu ekleyerek pankek hamurunu hazırla.\nhamuru küçük parçalar halinde tavaya dök.\niki tarafını da tamamen pişir.",
+        "gorsel_url": null,
+        "malzemeler": [
+            {
+                "ad": "muz",
+                "miktar": 1,
+                "birim": "adet"
+            },
+            {
+                "ad": "yumurta",
+                "miktar": 1,
+                "birim": "adet"
+            },
+            {
+                "ad": "un",
+                "miktar": 4,
+                "birim": "yemek kaşığı"
+            },
+            {
+                "ad": "süt",
+                "miktar": 3,
+                "birim": "yemek kaşığı"
+            }
+        ],
+        "kontrol_durumu": "inceleme_gerekli"
+    }
+]

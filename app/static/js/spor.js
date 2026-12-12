@@ -1,327 +1,186 @@
+// VERITABANINDAN GELEN EGZERSIZLER
+let egzersizler = [];
 
-// ÖRNEK EGZERSİZ VERİLERİ
+const egzersizListesi = document.getElementById("egzersiz-listesi");
+const arama = document.getElementById("arama");
+const sporTuru = document.getElementById("spor-turu");
+const kasGrubu = document.getElementById("kas-grubu");
+const sonucSayisi = document.getElementById("sonuc-sayisi");
+const temizle = document.getElementById("temizle");
 
-const egzersizler = [
-    {
-        egzersiz_id: 1,
-        ad: "yürüyüş",
-        spor_turu: "kardiyo",
-        kas_gruplari: ["bacak", "kalça"],
-        aciklama: "günlük yaşamda yapılabilen bir hareket etkinliği.",
-        emoji: "🚶",
-        renk: "card-blue"
-    },
-    {
-        egzersiz_id: 2,
-        ad: "bisiklet",
-        spor_turu: "kardiyo",
-        kas_gruplari: ["bacak", "kalça"],
-        aciklama: "açık veya kapalı alanda yapılabilen spor türü.",
-        emoji: "🚲",
-        renk: "card-blue"
-    },
-    {
-        egzersiz_id: 3,
-        ad: "squat",
-        spor_turu: "kuvvet",
-        kas_gruplari: ["bacak", "kalça"],
-        aciklama: "alt vücut kaslarını çalıştıran egzersiz.",
-        emoji: "💪",
-        renk: "card-green"
-    },
-    {
-        egzersiz_id: 4,
-        ad: "şınav",
-        spor_turu: "kuvvet",
-        kas_gruplari: ["göğüs", "kol", "omuz"],
-        aciklama: "üst vücut kaslarının kullanıldığı egzersiz.",
-        emoji: "💪",
-        renk: "card-green"
-    },
-    {
-        egzersiz_id: 5,
-        ad: "plank",
-        spor_turu: "kuvvet",
-        kas_gruplari: ["karın", "omuz"],
-        aciklama: "merkez bölge kaslarının kullanıldığı egzersiz.",
-        emoji: "🌿",
-        renk: "card-green"
-    },
-    {
-        egzersiz_id: 6,
-        ad: "yoga",
-        spor_turu: "esneklik ve denge",
-        kas_gruplari: ["sırt", "karın", "bacak"],
-        aciklama: "hareket, denge ve nefes farkındalığını birleştiren etkinlik.",
-        emoji: "🧘",
-        renk: "card-beige"
-    },
-    {
-        egzersiz_id: 7,
-        ad: "pilates",
-        spor_turu: "esneklik ve denge",
-        kas_gruplari: ["karın", "sırt"],
-        aciklama: "hareket kontrolü ve beden farkındalığına odaklanan etkinlik.",
-        emoji: "🌱",
-        renk: "card-beige"
-    },
-    {
-        egzersiz_id: 8,
-        ad: "yüzme",
-        spor_turu: "kardiyo",
-        kas_gruplari: ["kol", "omuz", "sırt", "bacak"],
-        aciklama: "suda gerçekleştirilen sportif etkinlik.",
-        emoji: "🏊",
-        renk: "card-blue"
-    }
-];
-
-
-// HTML ELEMANLARINI SEÇME
-
-const egzersizListesi =
-    document.getElementById("egzersiz-listesi");
-
-const arama =
-    document.getElementById("arama");
-
-const sporTuru =
-    document.getElementById("spor-turu");
-
-const kasGrubu =
-    document.getElementById("kas-grubu");
-
-const sonucSayisi =
-    document.getElementById("sonuc-sayisi");
-
-const temizle =
-    document.getElementById("temizle");
-
-
-// EGZERSİZLERİ EKRANDA GÖSTERME
-
+// EGZERSIZ KARTLARI
 function egzersizleriGoster(liste) {
-
     egzersizListesi.innerHTML = "";
 
-    for (let i = 0; i < liste.length; i++) {
+    for (let egzersiz of liste) {
+        let renk = "card-beige";
+        let emoji = "🌿";
+        let tur = egzersiz.spor_turu || "";
 
-        let egzersiz = liste[i];
-
-        let kasEtiketleri = "";
-
-        for (let j = 0;
-             j < egzersiz.kas_gruplari.length;
-             j++) {
-
-            kasEtiketleri += `
-                <span class="muscle-tag">
-                    ${egzersiz.kas_gruplari[j]}
-                </span>
-            `;
+        if (tur.toLocaleLowerCase("tr").includes("kardiyo")) {
+            renk = "card-blue";
+            emoji = "🚶";
+        } else if (tur.toLocaleLowerCase("tr").includes("kuvvet")) {
+            renk = "card-green";
+            emoji = "💪";
         }
 
-        egzersizListesi.innerHTML += `
-            <div class="sport-card ${egzersiz.renk}">
+        let kart = document.createElement("div");
+        kart.className = "sport-card " + renk;
 
-                <span class="sport-icon">
-                    ${egzersiz.emoji}
-                </span>
+        let simge = document.createElement("span");
+        simge.className = "sport-icon";
+        simge.textContent = emoji;
 
-                <p class="sport-info">
-                    ${egzersiz.spor_turu}
-                </p>
+        let bilgi = document.createElement("p");
+        bilgi.className = "sport-info";
+        bilgi.textContent = tur;
 
-                <h3>${egzersiz.ad}</h3>
+        let baslik = document.createElement("h3");
+        baslik.textContent = egzersiz.egzersiz_adi;
 
-                <p>${egzersiz.aciklama}</p>
+        let aciklama = document.createElement("p");
+        aciklama.textContent = egzersiz.aciklama || "açıklama bulunmuyor.";
 
-                <div class="muscle-list">
-                    ${kasEtiketleri}
-                </div>
+        let kasListesi = document.createElement("div");
+        kasListesi.className = "muscle-list";
 
-            </div>
-        `;
+        for (let kas of egzersiz.kas_gruplari || []) {
+            let etiket = document.createElement("span");
+            etiket.className = "muscle-tag";
+            etiket.textContent = kas;
+            kasListesi.appendChild(etiket);
+        }
+
+        kart.appendChild(simge);
+        kart.appendChild(bilgi);
+        kart.appendChild(baslik);
+        kart.appendChild(aciklama);
+        kart.appendChild(kasListesi);
+        egzersizListesi.appendChild(kart);
     }
 
-    sonucSayisi.textContent =
-        liste.length + " egzersiz bulundu";
-
+    sonucSayisi.textContent = liste.length + " egzersiz bulundu";
     if (liste.length === 0) {
-
-        egzersizListesi.textContent =
-            "aradığın kriterlere uygun egzersiz bulunamadı.";
+        egzersizListesi.textContent = "aradığın kriterlere uygun egzersiz bulunamadı.";
     }
 }
 
-
-// SPOR TÜRLERİNİ OLUŞTURMA
-
-function sporTurleriniGuncelle() {
-
-    let mevcutSporTurleri = [];
-
-    for (let i = 0; i < egzersizler.length; i++) {
-
-        let egzersiz = egzersizler[i];
-
-        if (!mevcutSporTurleri.includes(
-            egzersiz.spor_turu)) {
-
-            mevcutSporTurleri.push(
-                egzersiz.spor_turu
-            );
-        }
+// SPOR TURLERINI VERITABANINDAN GETIR
+async function sporTurleriniGuncelle() {
+    const cevap = await fetch("/api/spor-turleri");
+    if (!cevap.ok) {
+        throw new Error("Spor türleri getirilemedi.");
     }
+    const sonuc = await cevap.json();
+    sporTuru.innerHTML = '<option value="tumu">tümü</option>';
 
-    sporTuru.innerHTML =
-        '<option value="tumu">tümü</option>';
-
-    for (let i = 0;
-         i < mevcutSporTurleri.length;
-         i++) {
-
-        sporTuru.innerHTML += `
-            <option value="${mevcutSporTurleri[i]}">
-                ${mevcutSporTurleri[i]}
-            </option>
-        `;
+    for (let tur of sonuc.spor_turleri) {
+        let secenek = document.createElement("option");
+        secenek.value = String(tur.spor_id);
+        secenek.textContent = tur.ad;
+        sporTuru.appendChild(secenek);
     }
 }
 
-
-// SPOR TÜRÜNE GÖRE KAS GRUPLARINI GÜNCELLEME
-
+// YUKLENEN EGZERSIZLERIN KAS GRUPLARI
 function kasGruplariniGuncelle() {
-
-    let secilenSporTuru = sporTuru.value;
-
     let mevcutKasGruplari = [];
-
-    for (let i = 0; i < egzersizler.length; i++) {
-
-        let egzersiz = egzersizler[i];
-
-        if (secilenSporTuru === "tumu" ||
-            egzersiz.spor_turu === secilenSporTuru) {
-
-            for (let j = 0;
-                 j < egzersiz.kas_gruplari.length;
-                 j++) {
-
-                let kas = egzersiz.kas_gruplari[j];
-
-                if (!mevcutKasGruplari.includes(kas)) {
-
-                    mevcutKasGruplari.push(kas);
-                }
+    for (let egzersiz of egzersizler) {
+        for (let kas of egzersiz.kas_gruplari || []) {
+            if (!mevcutKasGruplari.includes(kas)) {
+                mevcutKasGruplari.push(kas);
             }
         }
     }
 
-    kasGrubu.innerHTML =
-        '<option value="tumu">tümü</option>';
-
-    for (let i = 0;
-         i < mevcutKasGruplari.length;
-         i++) {
-
-        kasGrubu.innerHTML += `
-            <option value="${mevcutKasGruplari[i]}">
-                ${mevcutKasGruplari[i]}
-            </option>
-        `;
+    kasGrubu.innerHTML = '<option value="tumu">tümü</option>';
+    for (let kas of mevcutKasGruplari) {
+        let secenek = document.createElement("option");
+        secenek.value = kas;
+        secenek.textContent = kas;
+        kasGrubu.appendChild(secenek);
     }
 }
 
-
-// ARAMA VE FİLTRELEME
-
+// ARAMA VE KAS GRUBU FILTRESI
 function egzersizleriFiltrele() {
+    let kelime = arama.value.trim().toLocaleLowerCase("tr");
+    let secilenKas = kasGrubu.value;
+    let liste = [];
 
-    let arananKelime =
-        arama.value.trim().toLocaleLowerCase("tr");
-
-    let secilenSporTuru = sporTuru.value;
-
-    let secilenKasGrubu = kasGrubu.value;
-
-    let filtrelenenEgzersizler = [];
-
-    for (let i = 0; i < egzersizler.length; i++) {
-
-        let egzersiz = egzersizler[i];
-
-        let aramaUygun =
-            egzersiz.ad
-            .toLocaleLowerCase("tr")
-            .includes(arananKelime);
-
-        let sporTuruUygun =
-            secilenSporTuru === "tumu" ||
-            egzersiz.spor_turu === secilenSporTuru;
-
-        let kasGrubuUygun =
-            secilenKasGrubu === "tumu" ||
-            egzersiz.kas_gruplari.includes(
-                secilenKasGrubu
-            );
-
-        if (aramaUygun &&
-            sporTuruUygun &&
-            kasGrubuUygun) {
-
-            filtrelenenEgzersizler.push(egzersiz);
+    for (let egzersiz of egzersizler) {
+        let aramaUygun = egzersiz.egzersiz_adi.toLocaleLowerCase("tr").includes(kelime);
+        let kasUygun = secilenKas === "tumu" || (egzersiz.kas_gruplari || []).includes(secilenKas);
+        if (aramaUygun && kasUygun) {
+            liste.push(egzersiz);
         }
     }
-
-    egzersizleriGoster(filtrelenenEgzersizler);
+    egzersizleriGoster(liste);
 }
 
+// SECILEN SPOR TURUNE GORE SQL FONKSIYONUNU KULLAN
+async function egzersizleriYukle() {
+    sporTuru.disabled = true;
+    kasGrubu.disabled = true;
+    arama.disabled = true;
+    temizle.disabled = true;
+    sonucSayisi.textContent = "egzersizler yükleniyor...";
+    egzersizListesi.innerHTML = "";
+    egzersizler = [];
 
-// FİLTRELERİ TEMİZLEME
+    try {
+        let adres = "/api/egzersizler";
+        if (sporTuru.value !== "tumu") {
+            adres += "/spor/" + sporTuru.value;
+        }
+        const cevap = await fetch(adres);
+        if (!cevap.ok) {
+            throw new Error("Egzersizler getirilemedi.");
+        }
+        const sonuc = await cevap.json();
+        egzersizler = sonuc.egzersizler;
+        // Alt spor turleri de API tarafinda dahil edilir.
+        // Bu nedenle burada tekrar spor turu filtresi uygulamiyoruz.
+        kasGruplariniGuncelle();
+        egzersizleriFiltrele();
+    } catch (hata) {
+        egzersizler = [];
+        kasGruplariniGuncelle();
+        sonucSayisi.textContent = "";
+        egzersizListesi.textContent = "egzersizler yüklenemedi. tekrar dene.";
+    } finally {
+        sporTuru.disabled = false;
+        kasGrubu.disabled = false;
+        arama.disabled = false;
+        temizle.disabled = false;
+    }
+}
 
 function filtreleriTemizle() {
-
     arama.value = "";
-
     sporTuru.value = "tumu";
-
-    kasGruplariniGuncelle();
-
-    kasGrubu.value = "tumu";
-
-    egzersizleriGoster(egzersizler);
+    return egzersizleriYukle();
 }
 
+arama.addEventListener("input", egzersizleriFiltrele);
+sporTuru.addEventListener("change", egzersizleriYukle);
+kasGrubu.addEventListener("change", egzersizleriFiltrele);
+temizle.addEventListener("click", filtreleriTemizle);
 
-// OLAY DİNLEYİCİLERİ
+// SAYFA ILK ACILDIGINDA
+async function sayfayiBaslat() {
+    sporTuru.disabled = true;
+    kasGrubu.disabled = true;
+    arama.disabled = true;
+    temizle.disabled = true;
+    try {
+        await sporTurleriniGuncelle();
+    } catch (hata) {
+        sonucSayisi.textContent = "spor türleri yüklenemedi. sayfayı yenile.";
+        return;
+    }
+    await egzersizleriYukle();
+}
 
-arama.addEventListener(
-    "input", egzersizleriFiltrele
-);
-
-sporTuru.addEventListener("change", function() {
-
-    kasGruplariniGuncelle();
-
-    egzersizleriFiltrele();
-
-});
-
-kasGrubu.addEventListener(
-    "change", egzersizleriFiltrele
-);
-
-temizle.addEventListener(
-    "click", filtreleriTemizle
-);
-
-
-// SAYFA İLK AÇILDIĞINDA
-
-sporTurleriniGuncelle();
-
-kasGruplariniGuncelle();
-
-egzersizleriGoster(egzersizler);
+sayfayiBaslat();

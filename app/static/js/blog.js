@@ -1,296 +1,148 @@
+// HTML elemanlari
+const blogListesi = document.getElementById("blog-listesi");
+const blogArama = document.getElementById("blog-arama");
+const blogSonuc = document.getElementById("blog-sonuc");
+const blogDetay = document.getElementById("blog-detay");
+let blogYazilari = [];
 
-// ÖRNEK BLOG VERİLERİ
-
-const blogYazilari = [
-    {
-        blog_id: 1,
-        yazar_id: 1,
-        yazar: "bebu editörleri",
-        baslik: "günlük yaşamda dengeli beslenme",
-        kategori: "beslenme",
-        tarih: "3 aralık 2026",
-        ozet: "çeşitli besinleri keşfetmenin ve dengeli beslenmenin önemi.",
-        icerik: [
-            "farklı besin gruplarına yer vermek, beslenmede çeşitlilik sağlar.",
-            "sebzeler, meyveler, tahıllar, baklagiller ve diğer besinlerle farklı lezzetler keşfedilebilir.",
-            "yemek hazırlamak ve yeni tarifler denemek, farklı mutfakları tanımak için güzel bir fırsattır."
-        ],
-        emoji: "🥗",
-        renk: "card-green"
-    },
-    {
-        blog_id: 2,
-        yazar_id: 1,
-        yazar: "bebu editörleri",
-        baslik: "hareketi hayatına dahil et",
-        kategori: "spor",
-        tarih: "3 aralık 2026",
-        ozet: "günlük yaşamda keyifli hareket alışkanlıkları.",
-        icerik: [
-            "hareket etmek günlük yaşamın keyifli bir parçası olabilir.",
-            "yürüyüş, dans ve bisiklet gibi etkinlikler hareket etmenin farklı yollarıdır.",
-            "keyif aldığın etkinlikleri keşfetmek ve dinlenmeye zaman ayırmak önemlidir."
-        ],
-        emoji: "🌿",
-        renk: "card-blue"
-    },
-    {
-        blog_id: 3,
-        yazar_id: 1,
-        yazar: "bebu editörleri",
-        baslik: "uyku ve dinlenmenin önemi",
-        kategori: "yasam",
-        tarih: "3 aralık 2026",
-        ozet: "kendine ve dinlenmeye zaman ayır.",
-        icerik: [
-            "uyku, günlük yaşamın önemli bir parçasıdır.",
-            "dinlenmek için zaman ayırmak ve rahat bir uyku ortamı oluşturmak önemlidir.",
-            "kitap okumak ve sakin etkinliklerle ilgilenmek günün sonunda keyifli seçenekler olabilir."
-        ],
-        emoji: "🌙",
-        renk: "card-beige"
-    },
-    {
-        blog_id: 4,
-        yazar_id: 1,
-        yazar: "bebu editörleri",
-        baslik: "mutfakta mevsimsel lezzetler",
-        kategori: "beslenme",
-        tarih: "3 aralık 2026",
-        ozet: "mevsimin sunduğu farklı lezzetleri keşfet.",
-        icerik: [
-            "her mevsim farklı sebze ve meyveleri beraberinde getirir.",
-            "mevsiminde yetişen ürünlerle çeşitli yemekler hazırlamak mümkündür.",
-            "yerel ürünleri ve geleneksel tarifleri keşfetmek mutfakta çeşitlilik sağlar."
-        ],
-        emoji: "🍋",
-        renk: "card-yellow"
-    }
-];
-
-
-// HTML ELEMANLARINI SEÇME
-
-const blogListesi =
-    document.getElementById("blog-listesi");
-
-const blogArama =
-    document.getElementById("blog-arama");
-
-const blogSonuc =
-    document.getElementById("blog-sonuc");
-
-const kategoriButonlari =
-    document.querySelectorAll(".category-button");
-
-const blogDetay =
-    document.getElementById("blog-detay");
-
-let secilenKategori = "tumu";
-
-
-// KATEGORİ ADINI DÜZENLEME
-
-function kategoriAdi(kategori) {
-
-    if (kategori === "yasam") {
-        return "yaşam";
-    }
-
-    return kategori;
+// Veritabanindan gelen metinleri HTML olarak calistirma.
+function blogMetni(metin) {
+    return String(metin ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
 }
 
+function blogTarihi(tarih) {
+    const gun = new Date(tarih);
+    if (Number.isNaN(gun.getTime())) return "";
+    return gun.toLocaleDateString("tr-TR", {
+        day: "numeric", month: "long", year: "numeric",
+        timeZone: "Europe/Istanbul"
+    });
+}
 
-// BLOG KARTLARINI GÖSTERME
-
+// Blog kartlarini goster.
 function bloglariGoster(liste) {
-
     blogListesi.innerHTML = "";
+    const renkler = ["card-green", "card-blue", "card-beige", "card-yellow"];
 
     for (let i = 0; i < liste.length; i++) {
-
-        let blog = liste[i];
+        const blog = liste[i];
+        const icerik = String(blog.icerik ?? "");
+        const ozet = icerik.length > 140 ? icerik.slice(0, 140) + "…" : icerik;
 
         blogListesi.innerHTML += `
-            <article class="blog-card ${blog.renk}">
-
-                <span class="blog-icon">
-                    ${blog.emoji}
-                </span>
-
-                <span class="blog-category">
-                    ${kategoriAdi(blog.kategori)}
-                </span>
-
-                <h3>${blog.baslik}</h3>
-
-                <p>${blog.ozet}</p>
-
+            <article class="blog-card ${renkler[i % renkler.length]}">
+                <span class="blog-icon">📖</span>
+                <h3>${blogMetni(blog.baslik)}</h3>
+                <p>${blogMetni(ozet)}</p>
                 <div class="blog-meta">
-                    ${blog.yazar} · ${blog.tarih}
+                    ${blogMetni(blog.yazar_adi)} · ${blogMetni(blogTarihi(blog.tarih))}
+                    · ${Number(blog.yorum_sayisi) || 0} yorum
                 </div>
-
-                <a href="blog_detay.html?id=${blog.blog_id}"
-                   class="blog-button">
+                <a href="blog_detay.html?id=${Number(blog.blog_id)}" class="blog-button">
                     devamını oku →
                 </a>
-
-            </article>
-        `;
+            </article>`;
     }
 
-    blogSonuc.textContent =
-        liste.length + " yazı bulundu";
-
+    blogSonuc.textContent = liste.length + " yazı bulundu";
     if (liste.length === 0) {
-
-        blogListesi.textContent =
-            "aradığın yazı bulunamadı.";
+        blogListesi.textContent = blogYazilari.length === 0
+            ? "henüz blog yazısı bulunmuyor."
+            : "aradığın yazı bulunamadı.";
     }
 }
 
-
-// ARAMA VE KATEGORİ FİLTRELEME
-
+// Baslik ve icerik uzerinden arama.
 function bloglariFiltrele() {
-
-    let arananKelime =
-        blogArama.value.trim().toLocaleLowerCase("tr");
-
-    let filtrelenenBloglar = [];
-
-    for (let i = 0; i < blogYazilari.length; i++) {
-
-        let blog = blogYazilari[i];
-
-        let aramaUygun =
-            blog.baslik.toLocaleLowerCase("tr")
-            .includes(arananKelime) ||
-            blog.ozet.toLocaleLowerCase("tr")
-            .includes(arananKelime);
-
-        let kategoriUygun =
-            secilenKategori === "tumu" ||
-            blog.kategori === secilenKategori;
-
-        if (aramaUygun && kategoriUygun) {
-
-            filtrelenenBloglar.push(blog);
-        }
-    }
-
-    bloglariGoster(filtrelenenBloglar);
+    const aranan = blogArama.value.trim().toLocaleLowerCase("tr");
+    const liste = blogYazilari.filter(function (blog) {
+        return String(blog.baslik ?? "").toLocaleLowerCase("tr").includes(aranan) ||
+            String(blog.icerik ?? "").toLocaleLowerCase("tr").includes(aranan);
+    });
+    bloglariGoster(liste);
 }
 
-
-// BLOG DETAYINI GÖSTERME
-
-function blogDetayiniGoster() {
-
-    const parametreler = new URLSearchParams(
-        window.location.search
-    );
-
-    let blogId = Number(parametreler.get("id"));
-
-    let secilenBlog = null;
-
-    for (let i = 0; i < blogYazilari.length; i++) {
-
-        if (blogYazilari[i].blog_id === blogId) {
-
-            secilenBlog = blogYazilari[i];
-            break;
-        }
+async function bloglariYukle() {
+    blogListesi.textContent = "yazılar yükleniyor...";
+    blogArama.disabled = true;
+    try {
+        const cevap = await fetch("/api/bloglar");
+        if (!cevap.ok) throw new Error("Bloglar getirilemedi.");
+        const sonuc = await cevap.json();
+        blogYazilari = sonuc.bloglar;
+        bloglariFiltrele();
+        blogArama.disabled = false;
+    } catch (hata) {
+        blogSonuc.textContent = "";
+        blogListesi.textContent = "blog yazıları yüklenemedi. sayfayı yeniden dene.";
     }
+}
 
-    if (secilenBlog === null) {
+// Blog detayini ve mevcut yorumlari getir.
+async function blogDetayiniGoster() {
+    const yorumAlani = document.getElementById("yorum-alani");
+    const yorumListesi = document.getElementById("yorum-listesi");
+    const blogId = Number(new URLSearchParams(window.location.search).get("id"));
+    yorumAlani.style.display = "none";
+    blogDetay.textContent = "yazı yükleniyor...";
 
-        blogDetay.textContent =
-            "aradığın blog yazısı bulunamadı.";
-
-        document.getElementById("yorum-alani")
-            .style.display = "none";
-
+    if (!Number.isInteger(blogId) || blogId < 1 || blogId > 2147483647) {
+        blogDetay.textContent = "aradığın blog yazısı bulunamadı.";
         return;
     }
 
-    document.title =
-        secilenBlog.baslik + " | bebu.";
+    try {
+        const cevap = await fetch("/api/bloglar/" + blogId);
+        if (cevap.status === 404) {
+            blogDetay.textContent = "aradığın blog yazısı bulunamadı.";
+            return;
+        }
+        if (!cevap.ok) throw new Error("Blog getirilemedi.");
+        const blog = await cevap.json();
+        document.title = blog.baslik + " | bebu.";
+        const paragraflar = String(blog.icerik ?? "").split(/\r?\n/)
+            .filter(function (satir) { return satir.trim() !== ""; })
+            .map(function (satir) { return "<p>" + blogMetni(satir) + "</p>"; })
+            .join("");
 
-    let paragraflar = "";
-
-    for (let i = 0; i < secilenBlog.icerik.length; i++) {
-
-        paragraflar += `
-            <p>${secilenBlog.icerik[i]}</p>
-        `;
-    }
-
-    blogDetay.innerHTML = `
-        <div class="detail-header ${secilenBlog.renk}">
-
-            <span class="blog-icon">
-                ${secilenBlog.emoji}
-            </span>
-
-            <span class="blog-category">
-                ${kategoriAdi(secilenBlog.kategori)}
-            </span>
-
-            <h1>${secilenBlog.baslik}</h1>
-
-            <div class="blog-meta">
-                ${secilenBlog.yazar} · ${secilenBlog.tarih}
+        blogDetay.innerHTML = `
+            <div class="detail-header card-green">
+                <span class="blog-icon">📖</span>
+                <h1>${blogMetni(blog.baslik)}</h1>
+                <div class="blog-meta">
+                    ${blogMetni(blog.yazar_adi)} · ${blogMetni(blogTarihi(blog.tarih))}
+                </div>
             </div>
+            <div class="detail-content">${paragraflar}</div>`;
 
-        </div>
-
-        <div class="detail-content">
-            ${paragraflar}
-        </div>
-    `;
+        yorumListesi.innerHTML = "";
+        for (const yorum of blog.yorumlar) {
+            const kart = document.createElement("article");
+            kart.className = "detail-content";
+            const ad = document.createElement("strong");
+            ad.textContent = yorum.kullanici_adi;
+            const metin = document.createElement("p");
+            metin.textContent = yorum.icerik;
+            kart.appendChild(ad);
+            kart.appendChild(metin);
+            yorumListesi.appendChild(kart);
+        }
+        if (blog.yorumlar.length === 0) {
+            yorumListesi.textContent = "henüz yorum yapılmamış.";
+        }
+        yorumAlani.style.display = "";
+    } catch (hata) {
+        blogDetay.textContent = "blog yazısı yüklenemedi. sayfayı yeniden dene.";
+    }
 }
-
-
-// BLOG ANA SAYFASI AÇILDIĞINDA
 
 if (blogListesi !== null) {
-
-    blogArama.addEventListener(
-        "input", bloglariFiltrele
-    );
-
-    for (let i = 0; i < kategoriButonlari.length; i++) {
-
-        kategoriButonlari[i].addEventListener(
-            "click", function() {
-
-                secilenKategori =
-                    this.getAttribute("data-kategori");
-
-                for (let j = 0;
-                     j < kategoriButonlari.length;
-                     j++) {
-
-                    kategoriButonlari[j]
-                        .classList.remove("active");
-                }
-
-                this.classList.add("active");
-
-                bloglariFiltrele();
-            }
-        );
-    }
-
-    bloglariGoster(blogYazilari);
+    blogArama.addEventListener("input", bloglariFiltrele);
+    bloglariYukle();
 }
-
-
-// BLOG DETAY SAYFASI AÇILDIĞINDA
-
-if (blogDetay !== null) {
-
-    blogDetayiniGoster();
-}
+if (blogDetay !== null) blogDetayiniGoster();
